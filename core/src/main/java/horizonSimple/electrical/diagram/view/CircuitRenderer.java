@@ -93,99 +93,12 @@ public class CircuitRenderer {
         shapes.setColor(0.65f, 0.65f, 0.7f, 1f);
         shapes.rectLine(a.x, a.y, b.x, b.y, 2f);
 
-        if      (e instanceof Resistor)      drawResistorSymbol(a, b);
-        else if (e instanceof VoltageSource) drawVoltageSymbol(a, b);
-        else if (e instanceof CurrentSource) drawCurrentSymbol(a, b);
-        else if (e instanceof Diode)         drawDiodeSymbol(a, b);
-    }
-
-    private void drawResistorSymbol(Vector2 a, Vector2 b) {
-        float dx = b.x - a.x, dy = b.y - a.y;
-        float len = (float) Math.sqrt(dx * dx + dy * dy);
-        if (len < 1f) return;
-        float ux = dx / len, uy = dy / len;
-        float px = -uy;
-
-        float t0 = 0.25f, t1 = 0.75f, amp = 8f;
-        int segs = 6;
-
-        shapes.setColor(1f, 1f, 1f, 1f);
-        float prevX = a.x + ux * len * t0;
-        float prevY = a.y + uy * len * t0;
-        for (int i = 1; i <= segs; i++) {
-            float t = t0 + (t1 - t0) * i / segs;
-            float sign = (i % 2 == 0) ? 0f : 1f;
-            float x = a.x + ux * len * t + px * amp * sign;
-            float y = a.y + uy * len * t + ux * amp * sign;
-            shapes.rectLine(prevX, prevY, x, y, 2f);
-            prevX = x; prevY = y;
+        if (e.getInfo() != null && e.getInfo().getDrawable() != null){
+            e.getInfo().getDrawable().draw(
+                shapes,
+                a, b
+            );
         }
-    }
-
-    private void drawVoltageSymbol(Vector2 a, Vector2 b) {
-        float dx = b.x - a.x, dy = b.y - a.y;
-        float len = (float) Math.sqrt(dx * dx + dy * dy);
-        if (len < 1f) return;
-        float ux = dx / len, uy = dy / len;
-        float px = -uy;
-        float barLen = 12f;
-
-        shapes.setColor(BG);
-        shapes.rectLine(a.x + ux * len * 0.44f, a.y + uy * len * 0.44f,
-                a.x + ux * len * 0.56f, a.y + uy * len * 0.56f, 4f);
-
-        float cx1 = a.x + ux * len * 0.44f, cy1 = a.y + uy * len * 0.44f;
-        shapes.setColor(1f, 0.85f, 0.3f, 1f);
-        shapes.rectLine(cx1 - px * barLen, cy1 - ux * barLen,
-                cx1 + px * barLen, cy1 + ux * barLen, 3f);
-
-        float cx2 = a.x + ux * len * 0.56f, cy2 = a.y + uy * len * 0.56f;
-        shapes.rectLine(cx2 - px * barLen * 0.6f, cy2 - ux * barLen * 0.6f,
-                cx2 + px * barLen * 0.6f, cy2 + ux * barLen * 0.6f, 3f);
-    }
-
-    private void drawCurrentSymbol(Vector2 a, Vector2 b) {
-        float dx = b.x - a.x, dy = b.y - a.y;
-        float len = (float) Math.sqrt(dx * dx + dy * dy);
-        if (len < 1f) return;
-        float ux = dx / len, uy = dy / len;
-        float px = -uy;
-        float cx = (a.x + b.x) / 2f, cy = (a.y + b.y) / 2f;
-
-        shapes.setColor(BG);
-        shapes.circle(cx, cy, 14f, 24);
-        shapes.setColor(0.35f, 0.35f, 0.4f, 1f);
-        shapes.circle(cx, cy, 14f, 24);
-
-        shapes.setColor(1f, 0.7f, 0.3f, 1f);
-        shapes.rectLine(cx - ux * 8f, cy - uy * 8f, cx + ux * 8f, cy + uy * 8f, 2f);
-        shapes.triangle(
-                cx + ux * 10f, cy + uy * 10f,
-                cx + ux * 5f + px * 5f, cy + uy * 5f + ux * 5f,
-                cx + ux * 5f - px * 5f, cy + uy * 5f - ux * 5f);
-    }
-
-    private void drawDiodeSymbol(Vector2 a, Vector2 b) {
-        float dx = b.x - a.x, dy = b.y - a.y;
-        float len = (float) Math.sqrt(dx * dx + dy * dy);
-        if (len < 1f) return;
-        float ux = dx / len, uy = dy / len;
-        float px = -uy;
-        float cx = (a.x + b.x) / 2f, cy = (a.y + b.y) / 2f;
-
-        shapes.setColor(BG);
-        shapes.rectLine(a.x + ux * len * 0.35f, a.y + uy * len * 0.35f,
-                a.x + ux * len * 0.65f, a.y + uy * len * 0.65f, 4f);
-
-        shapes.setColor(0.3f, 0.9f, 0.4f, 1f);
-        float apex = 8f, baseHalf = 8f;
-        shapes.triangle(
-                cx + ux * apex, cy + uy * apex,
-                cx - ux * apex + px * baseHalf, cy - uy * apex + ux * baseHalf,
-                cx - ux * apex - px * baseHalf, cy - uy * apex - ux * baseHalf);
-        float bx = cx + ux * apex, by = cy + uy * apex;
-        shapes.rectLine(bx + px * baseHalf, by + ux * baseHalf,
-                bx - px * baseHalf, by - ux * baseHalf, 3f);
     }
 
     // ------------------------------------------------------------------

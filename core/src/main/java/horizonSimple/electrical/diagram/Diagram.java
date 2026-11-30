@@ -22,10 +22,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-import horizonSimple.electrical.Drop;
-import horizonSimple.electrical.ElectricalNetwork;
-import horizonSimple.electrical.Element;
-import horizonSimple.electrical.Point;
+import horizonSimple.electrical.*;
 import horizonSimple.electrical.components.*;
 import horizonSimple.electrical.diagram.view.CircuitRenderer;
 import horizonSimple.electrical.diagram.view.ElementsLocation;
@@ -277,7 +274,7 @@ public class Diagram implements Screen {
         return new ElementInfo() {
             @Override public String getName() { return name; }
             @Override public Element create() { return factory.apply(this); }
-            @Override public Drawable getDrawable() {if (file == null) return null; return new TextureRegionDrawable(new Texture(Gdx.files.internal(file)));}
+            @Override public ElementDrawable getDrawable() {return null;}
         };
     }
 
