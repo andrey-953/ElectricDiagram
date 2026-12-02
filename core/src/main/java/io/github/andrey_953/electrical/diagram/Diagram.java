@@ -23,7 +23,10 @@ import io.github.andrey_953.electrical.diagram.view.CircuitRenderer;
 import io.github.andrey_953.electrical.diagram.view.ElementsLocation;
 import io.github.andrey_953.electrical.diagram.view.PlacementMode;
 import io.github.andrey_953.electrical.diagram.view.SelectionState;
-import io.github.andrey_953.electrical.packet.ElementInfo;
+import io.github.andrey_953.electrical.element.Element;
+import io.github.andrey_953.electrical.element.ElementDrawable;
+import io.github.andrey_953.electrical.element.Point;
+import io.github.andrey_953.electrical.element.ElementInfo;
 import io.github.andrey_953.electrical.packet.ElementsPacket;
 import io.github.andrey_953.electrical.diagram.ui.UI;
 

@@ -1,4 +1,4 @@
-package io.github.andrey_953.electrical;
+package io.github.andrey_953.electrical.element;
 
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;

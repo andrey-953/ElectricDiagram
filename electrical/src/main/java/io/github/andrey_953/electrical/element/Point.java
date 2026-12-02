@@ -1,4 +1,4 @@
-package io.github.andrey_953.electrical;
+package io.github.andrey_953.electrical.element;
 
 import lombok.Getter;
 

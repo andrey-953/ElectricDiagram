@@ -10,8 +10,8 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 
 import io.github.andrey_953.electrical.ElectricalNetwork;
-import io.github.andrey_953.electrical.Element;
-import io.github.andrey_953.electrical.Point;
+import io.github.andrey_953.electrical.element.Element;
+import io.github.andrey_953.electrical.element.Point;
 import io.github.andrey_953.electrical.diagram.DiagramContext;
 
 public class CircuitRenderer {

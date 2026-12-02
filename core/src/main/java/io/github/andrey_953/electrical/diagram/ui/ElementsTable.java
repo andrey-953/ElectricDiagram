@@ -6,7 +6,9 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 
 import java.util.List;
 
-import io.github.andrey_953.electrical.packet.ElementInfo;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
+import io.github.andrey_953.electrical.diagram.DiagramContext;
+import io.github.andrey_953.electrical.element.ElementInfo;
 import io.github.andrey_953.electrical.packet.ElementsPacket;
 
 public class ElementsTable extends Table {
@@ -16,10 +18,12 @@ public class ElementsTable extends Table {
 
     private final Skin skin;
     private final Listener listener;
+    private final DiagramContext context;
     private final ButtonGroup<TextButton> group = new ButtonGroup<>();
 
-    public ElementsTable(Skin skin, List<ElementsPacket> packets, Listener listener) {
-        this.skin = skin;
+    public ElementsTable(DiagramContext context, List<ElementsPacket> packets, Listener listener) {
+        this.context = context;
+        this.skin = context.skin;
         this.listener = listener;
         group.setMinCheckCount(0);
         group.setMaxCheckCount(1);
@@ -37,7 +41,12 @@ public class ElementsTable extends Table {
         add(header).grow().padTop(8).padBottom(4).row();
 
         for (ElementInfo info : packet.getElements()) {
-            TextButton btn = new TextButton(info.getName(), skin);
+            TextButton btn = new TextButton(info.getName(), skin){
+                @Override
+                protected Drawable getBackgroundDrawable() {
+                    return super.getBackgroundDrawable();
+                }
+            };
             btn.addListener(new ChangeListener() {
                 @Override public void changed(ChangeEvent e, Actor a) {
                     if (!btn.isChecked()) return;

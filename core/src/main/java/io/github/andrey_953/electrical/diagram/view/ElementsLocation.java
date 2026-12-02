@@ -7,8 +7,8 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 
-import io.github.andrey_953.electrical.Element;
-import io.github.andrey_953.electrical.Point;
+import io.github.andrey_953.electrical.element.Element;
+import io.github.andrey_953.electrical.element.Point;
 
 /**
  * Хранит позиции точек на холсте и состояние перетаскивания.

@@ -1,5 +1,7 @@
 package io.github.andrey_953.electrical;
 
+import io.github.andrey_953.electrical.element.Element;
+import io.github.andrey_953.electrical.element.Point;
 import lombok.Getter;
 import lombok.Setter;
 

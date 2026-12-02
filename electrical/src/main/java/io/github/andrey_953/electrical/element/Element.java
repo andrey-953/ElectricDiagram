@@ -1,6 +1,5 @@
-package io.github.andrey_953.electrical;
+package io.github.andrey_953.electrical.element;
 
-import io.github.andrey_953.electrical.packet.ElementInfo;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,8 +10,6 @@ import java.util.List;
 public abstract class Element {
     private Point input;
     private Point output;
-
-    public abstract ElementInfo getInfo();
 
     public double getVoltage(){
         return input.getPotential()-output.getPotential();

@@ -1,8 +1,8 @@
 package io.github.andrey_953.electrical.components;
 
-import io.github.andrey_953.electrical.Element;
+import io.github.andrey_953.electrical.element.Element;
 
-public abstract class Diode extends Element {
+public class Diode extends Element {
     private final double is, nvt;
     private static final double U_MAX = 50f;
 

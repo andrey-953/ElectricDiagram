@@ -3,8 +3,8 @@ package io.github.andrey_953.electrical.diagram.ui;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import io.github.andrey_953.electrical.Element;
-import io.github.andrey_953.electrical.Point;
+import io.github.andrey_953.electrical.element.Element;
+import io.github.andrey_953.electrical.element.Point;
 import io.github.andrey_953.electrical.diagram.DiagramContext;
 import io.github.andrey_953.electrical.diagram.view.SelectionState;
 

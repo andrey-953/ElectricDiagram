@@ -1,6 +1,6 @@
 package io.github.andrey_953.electrical.components;
 
-import io.github.andrey_953.electrical.Element;
+import io.github.andrey_953.electrical.element.Element;
 import lombok.Getter;
 
 /**
@@ -8,7 +8,7 @@ import lombok.Getter;
  * g большое — источник жёсткий, но конечное, чтобы не делить на бесконечность.
  */
 @Getter
-public abstract class VoltageSource extends Element {
+public class VoltageSource extends Element {
     private static final double G = 1e5f;
     private final double emf;
 

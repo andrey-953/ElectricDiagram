@@ -1,7 +1,7 @@
 package io.github.andrey_953.electrical.components;
 
-import io.github.andrey_953.electrical.Element;
-import io.github.andrey_953.electrical.Parameter;
+import io.github.andrey_953.electrical.element.Element;
+import io.github.andrey_953.electrical.element.Parameter;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,7 +9,7 @@ import java.util.List;
 
 @Getter
 @Setter
-public abstract class Resistor extends Element {
+public class Resistor extends Element {
     private double resistance;
 
     public Resistor(double resistance) {

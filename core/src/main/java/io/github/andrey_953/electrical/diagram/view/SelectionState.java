@@ -1,7 +1,7 @@
 package io.github.andrey_953.electrical.diagram.view;
 
-import io.github.andrey_953.electrical.Element;
-import io.github.andrey_953.electrical.Point;
+import io.github.andrey_953.electrical.element.Element;
+import io.github.andrey_953.electrical.element.Point;
 import lombok.Getter;
 
 public class SelectionState {
