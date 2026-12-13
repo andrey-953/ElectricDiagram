@@ -1,43 +1,66 @@
 package io.github.andrey_953.electrical;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.assets.AssetLoaderParameters;
-import com.badlogic.gdx.assets.AssetManager;
-import com.badlogic.gdx.assets.loaders.FileHandleResolver;
-import com.badlogic.gdx.assets.loaders.SynchronousAssetLoader;
 import com.badlogic.gdx.files.FileHandle;
-import com.badlogic.gdx.utils.Array;
-import io.github.andrey_953.electrical.element.ElementsPacket;
+import io.github.andrey_953.electrical.mod.Mod;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.util.ServiceConfigurationError;
+import java.util.ServiceLoader;
 
-public class PacketsLoader extends SynchronousAssetLoader<ElementsPacket, AssetLoaderParameters<ElementsPacket>> {
-    public PacketsLoader(FileHandleResolver resolver) {
-        super(fileName -> {
-            FileHandle handle = Gdx.files.internal(fileName);
-            if (handle.exists()) return handle;
-            return Gdx.files.local("packets/");
-        });
-    }
-
-    @Override
-    public ElementsPacket load(AssetManager assetManager, String fileName, FileHandle file, AssetLoaderParameters<ElementsPacket> parameter) {
-        URLClassLoader loader = (URLClassLoader)ClassLoader.getSystemClassLoader();
+public class PacketsLoader{
+    public Mod load(FileHandle file) {
+        URL jarUrl;
         try {
-            Method method = URLClassLoader.class.getDeclaredMethod("addURL", URL.class);
-            method.setAccessible(true);
-            return (ElementsPacket)method.invoke(loader, file.file().toURI().toURL());
-        } catch (IllegalAccessException | InvocationTargetException | MalformedURLException | NoSuchMethodException e) {
-            throw new RuntimeException(e);
+            jarUrl = file.file().toURI().toURL();
+        } catch (MalformedURLException e) {
+            Gdx.app.error("PacketsLoader", "Fail load file: " + file);
+            throw new RuntimeException("Fail load file: " + file, e);
         }
-    }
+        ClassLoader parentLoader = Mod.class.getClassLoader();
 
-    @Override
-    public Array getDependencies(String fileName, FileHandle file, AssetLoaderParameters parameter) {
-        return null;
+        URLClassLoader loader = new URLClassLoader(new URL[]{jarUrl}, parentLoader);
+        try {
+            ServiceLoader<Mod> serviceLoader = ServiceLoader.load(Mod.class, loader);
+
+            Mod mod = null;
+            int count = 0;
+            for (Mod candidate : serviceLoader) {
+                count++;
+                if (mod == null) {
+                    mod = candidate;
+                } else {
+                    Gdx.app.log("PacketsLoader",
+                        "Found multiple Mod implementations in " + file
+                            + ", using only the first one");
+                }
+            }
+
+            if (mod == null) {
+                Gdx.app.error("PacketsLoader",
+                    "No Mod implementation found in: " + file
+                        + " (expected META-INF/services/"
+                        + Mod.class.getName() + ")");
+                loader.close();
+                return null;
+            }
+
+            mod.init(Drop.context);
+
+            return mod;
+
+        } catch (IOException e) {
+            try { loader.close(); } catch (IOException ignored) { }
+            throw new RuntimeException("Fail to load mod from: " + file, e);
+
+        } catch (ServiceConfigurationError e) {
+            try { loader.close(); } catch (IOException ignored) { }
+            Gdx.app.error("PacketsLoader",
+                "Service configuration error in " + file + ": " + e.getMessage());
+            return null;
+        }
     }
 }

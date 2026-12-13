@@ -53,9 +53,6 @@ public class CircuitRenderer {
         batch.end();
     }
 
-    // ------------------------------------------------------------------
-    // точки
-    // ------------------------------------------------------------------
     private void drawPoint(Point p) {
         Vector2 v = diagram.getPosition(p);
         if (v == null) return;
@@ -75,9 +72,6 @@ public class CircuitRenderer {
         }
     }
 
-    // ------------------------------------------------------------------
-    // элементы
-    // ------------------------------------------------------------------
     private void drawElement(Diagram.ElementContainer e) {
         Vector2 a = e.getInput();
         Vector2 b = e.getOutput();
@@ -97,19 +91,13 @@ public class CircuitRenderer {
         );
     }
 
-    // ------------------------------------------------------------------
-    // drag-линия
-    // ------------------------------------------------------------------
 //    private void drawDrag() {
 //        Vector2 a = diagram.getPosition(location.getDragFrom());
 //        if (a == null) return;
 //        shapes.setColor(1f, 1f, 0f, 0.6f);
 //        shapes.rectLine(a.x, a.y, location.getDragX(), location.getDragY(), 2f);
 //    }
-
-    // ------------------------------------------------------------------
-    // подписи
-    // ------------------------------------------------------------------
+    
     private void drawLabels() {
         for (Point p : diagram.getPoints()) {
             Vector2 v = diagram.getPosition(p);

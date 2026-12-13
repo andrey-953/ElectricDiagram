@@ -42,7 +42,6 @@ public class UI extends Table {
             }
         });
         context.modeGroup.add(btn);
-        System.out.println(btn.getButtonGroup());
         return btn;
     }
 
