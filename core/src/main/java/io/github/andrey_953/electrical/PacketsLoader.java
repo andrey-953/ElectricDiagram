@@ -7,7 +7,7 @@ import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.assets.loaders.SynchronousAssetLoader;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
-import io.github.andrey_953.electrical.packet.ElementsPacket;
+import io.github.andrey_953.electrical.element.ElementsPacket;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;

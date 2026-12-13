@@ -1,6 +1,7 @@
 package io.github.andrey_953.electrical.element;
 
 import lombok.Getter;
+import lombok.NonNull;
 
 public class Point {
     @Getter private double potential = 0;
@@ -9,7 +10,7 @@ public class Point {
     private double derivativeAmpere = 0;
     private final Runnable update;
 
-    public Point(Runnable update) {
+    public Point(@NonNull Runnable update) {
         this.update = update;
     }
 
@@ -42,6 +43,6 @@ public class Point {
     }
 
     public void change() {
-        if (update != null) update.run();
+        update.run();
     }
 }

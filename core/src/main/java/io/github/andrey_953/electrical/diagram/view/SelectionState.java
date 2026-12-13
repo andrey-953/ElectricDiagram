@@ -1,19 +1,37 @@
 package io.github.andrey_953.electrical.diagram.view;
 
-import io.github.andrey_953.electrical.element.Element;
-import io.github.andrey_953.electrical.element.Point;
+import io.github.andrey_953.electrical.diagram.Diagram;
+import io.github.andrey_953.electrical.element.ElementInfo;
 import lombok.Getter;
 
 public class SelectionState {
-    @Getter private Point point;
-    @Getter private Element element;
+    @Getter private Diagram.ElementContainer container;
+    @Getter private ElementInfo info;
 
-    public void selectPoint(Point p)     { this.point = p; this.element = null; }
-    public void selectElement(Element e) { this.element = e; this.point = null; }
+    public void selectElement(Diagram.ElementContainer container){
+//        clear();
+        this.container = container;
+    }
 
-    public void clear() { point = null; element = null; }
+    public void info(ElementInfo info){
+//        clear();
+        this.info = info;
+    }
 
-    public boolean hasPoint()   { return point != null; }
-    public boolean hasElement() { return element != null; }
-    public boolean isEmpty()    { return point == null && element == null; }
+    public void clear(){
+        container = null;
+        info = null;
+    }
+
+    public boolean isEmpty(){
+        return container == null ||
+            info == null;
+    }
+
+    public boolean hasContainer() {
+        return container != null;
+    }
+    public boolean hasInfo() {
+        return info != null;
+    }
 }

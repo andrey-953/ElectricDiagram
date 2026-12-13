@@ -2,6 +2,7 @@ package io.github.andrey_953.electrical;
 
 import io.github.andrey_953.electrical.element.Element;
 import io.github.andrey_953.electrical.element.Point;
+import io.github.andrey_953.electrical.event.DiagramEventSystem;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -12,6 +13,7 @@ public class ElectricalNetwork {
     @Getter @Setter private float eps = 0.4f;
     @Getter private final List<Point> points = new ArrayList<>();
     @Getter private final List<Element> elements = new ArrayList<>();
+    @Getter private final DiagramEventSystem eventSystem = new DiagramEventSystem();
     private final DiagramGraph graph = new DiagramGraph(this);
 
     public Point createPoint() {

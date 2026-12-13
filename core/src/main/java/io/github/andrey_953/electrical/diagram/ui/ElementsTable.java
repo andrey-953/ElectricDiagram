@@ -8,8 +8,9 @@ import java.util.List;
 
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import io.github.andrey_953.electrical.diagram.DiagramContext;
+import io.github.andrey_953.electrical.diagram.view.SelectionState;
 import io.github.andrey_953.electrical.element.ElementInfo;
-import io.github.andrey_953.electrical.packet.ElementsPacket;
+import io.github.andrey_953.electrical.element.ElementsPacket;
 
 public class ElementsTable extends Table {
     public interface Listener {
@@ -17,13 +18,13 @@ public class ElementsTable extends Table {
     }
 
     private final Skin skin;
+    private final SelectionState selection;
     private final Listener listener;
-    private final DiagramContext context;
     private final ButtonGroup<TextButton> group = new ButtonGroup<>();
 
     public ElementsTable(DiagramContext context, List<ElementsPacket> packets, Listener listener) {
-        this.context = context;
         this.skin = context.skin;
+        this.selection = context.selection;
         this.listener = listener;
         group.setMinCheckCount(0);
         group.setMaxCheckCount(1);
@@ -50,6 +51,7 @@ public class ElementsTable extends Table {
             btn.addListener(new ChangeListener() {
                 @Override public void changed(ChangeEvent e, Actor a) {
                     if (!btn.isChecked()) return;
+                    selection.info(info);
                     listener.onElementSelected(info);
                 }
             });

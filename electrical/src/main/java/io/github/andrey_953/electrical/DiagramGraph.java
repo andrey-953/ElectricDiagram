@@ -1,7 +1,11 @@
 package io.github.andrey_953.electrical;
 
+import com.badlogic.gdx.utils.DefaultPool;
+import com.badlogic.gdx.utils.Pool;
 import io.github.andrey_953.electrical.element.Element;
 import io.github.andrey_953.electrical.element.Point;
+import io.github.andrey_953.electrical.event.ChangeDiagramEvent;
+import io.github.andrey_953.electrical.event.DiagramEvent;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -9,6 +13,7 @@ import java.util.Map;
 public class DiagramGraph {
     private final ElectricalNetwork network;
     private final Map<Point, Point> parent = new IdentityHashMap<>();
+    private final Pool<ChangeDiagramEvent> eventPool = new DefaultPool<>(ChangeDiagramEvent::new);
     private boolean refreshing = false;
 
     public DiagramGraph(ElectricalNetwork network) {
@@ -19,6 +24,10 @@ public class DiagramGraph {
         if (refreshing) return;
         refreshing = true;
 
+        ChangeDiagramEvent event = eventPool.obtain();
+        network.getEventSystem().fire(event);
+        eventPool.free(event);
+
         try {
             rebuild();
             ensureGrounds();
@@ -27,7 +36,7 @@ public class DiagramGraph {
         }
     }
 
-    public Point getRoot(Point point) {
+    private Point getRoot(Point point) {
         if (!parent.containsKey(point)) return point;
         return find(point);
     }

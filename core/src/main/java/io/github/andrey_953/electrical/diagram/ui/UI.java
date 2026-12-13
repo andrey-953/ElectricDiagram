@@ -9,7 +9,7 @@ import java.util.List;
 
 import io.github.andrey_953.electrical.diagram.DiagramContext;
 import io.github.andrey_953.electrical.element.ElementInfo;
-import io.github.andrey_953.electrical.packet.ElementsPacket;
+import io.github.andrey_953.electrical.element.ElementsPacket;
 
 public class UI extends Table {
     public interface Listener {

@@ -44,19 +44,19 @@ public class ParametersPanel extends Table {
             ampere.setText(null);
             return;
         }
-        if (state.hasPoint()) {
-            Point p = state.getPoint();
-            name.setText("Point");
-            voltage.setText(String.format("Potential: %.4f V", p.getPotential()));
-            ampere.setText(p.isFixed() ? "(ground)" : null);
-            return;
-        }
-        if (state.hasElement()) {
-            Element element = state.getElement();
-            double u = element.getVoltage();
-            name.setText(element.getInfo().getName());
-            voltage.setText(String.format("Voltage: %.4f V", u));
-            ampere.setText(String.format("Ampere: %.4f A", element.getAmpere()));
-        }
+//        if (state.hasPoint()) {
+//            Point p = state.getPoint();
+//            name.setText("Point");
+//            voltage.setText(String.format("Potential: %.4f V", p.getPotential()));
+//            ampere.setText(p.isFixed() ? "(ground)" : null);
+//            return;
+//        }
+//        if (state.hasElement()) {
+//            Element element = state.getElement();
+//            double u = element.getVoltage();
+//            name.setText(element.getInfo().getName());
+//            voltage.setText(String.format("Voltage: %.4f V", u));
+//            ampere.setText(String.format("Ampere: %.4f A", element.getAmpere()));
+//        }
     }
 }
