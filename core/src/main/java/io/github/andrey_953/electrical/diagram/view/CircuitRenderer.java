@@ -10,8 +10,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 
 import io.github.andrey_953.electrical.diagram.Diagram;
-import io.github.andrey_953.electrical.element.Element;
-import io.github.andrey_953.electrical.element.Point;
+import io.github.andrey_953.electrical.electrical.element.Point;
 import io.github.andrey_953.electrical.diagram.DiagramContext;
 
 public class CircuitRenderer {
@@ -97,7 +96,7 @@ public class CircuitRenderer {
 //        shapes.setColor(1f, 1f, 0f, 0.6f);
 //        shapes.rectLine(a.x, a.y, location.getDragX(), location.getDragY(), 2f);
 //    }
-    
+
     private void drawLabels() {
         for (Point p : diagram.getPoints()) {
             Vector2 v = diagram.getPosition(p);

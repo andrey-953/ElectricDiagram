@@ -11,7 +11,7 @@ import java.util.List;
 
 import io.github.andrey_953.electrical.diagram.DiagramContext;
 import io.github.andrey_953.electrical.diagram.view.PlacementMode;
-import io.github.andrey_953.electrical.element.ElementsPacket;
+import io.github.andrey_953.electrical.electrical.element.ElementsPacket;
 
 public class UI extends Table {
     private final Skin skin;

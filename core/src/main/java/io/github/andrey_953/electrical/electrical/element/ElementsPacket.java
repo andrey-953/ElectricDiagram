@@ -1,4 +1,4 @@
-package io.github.andrey_953.electrical.element;
+package io.github.andrey_953.electrical.electrical.element;
 
 import java.util.List;
 

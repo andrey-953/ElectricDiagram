@@ -1,7 +1,7 @@
-package io.github.andrey_953.electrical.components;
+package io.github.andrey_953.electrical.electrical.components;
 
-import io.github.andrey_953.electrical.element.Element;
-import io.github.andrey_953.electrical.element.Parameter;
+import io.github.andrey_953.electrical.electrical.element.Element;
+import io.github.andrey_953.electrical.electrical.element.Parameter;
 import lombok.Getter;
 import lombok.Setter;
 

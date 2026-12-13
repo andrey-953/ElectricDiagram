@@ -6,11 +6,10 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 
 import java.util.List;
 
-import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import io.github.andrey_953.electrical.diagram.DiagramContext;
 import io.github.andrey_953.electrical.diagram.view.SelectionState;
-import io.github.andrey_953.electrical.element.ElementInfo;
-import io.github.andrey_953.electrical.element.ElementsPacket;
+import io.github.andrey_953.electrical.electrical.element.ElementInfo;
+import io.github.andrey_953.electrical.electrical.element.ElementsPacket;
 
 public class ElementsTable extends Table {
 

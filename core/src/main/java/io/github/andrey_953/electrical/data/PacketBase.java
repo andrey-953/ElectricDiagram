@@ -1,7 +1,7 @@
 package io.github.andrey_953.electrical.data;
 
 import com.badlogic.gdx.Gdx;
-import io.github.andrey_953.electrical.element.ElementsPacket;
+import io.github.andrey_953.electrical.electrical.element.ElementsPacket;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NonNull;

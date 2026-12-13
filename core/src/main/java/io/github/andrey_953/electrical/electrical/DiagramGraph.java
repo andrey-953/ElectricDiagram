@@ -1,11 +1,10 @@
-package io.github.andrey_953.electrical;
+package io.github.andrey_953.electrical.electrical;
 
 import com.badlogic.gdx.utils.DefaultPool;
 import com.badlogic.gdx.utils.Pool;
-import io.github.andrey_953.electrical.element.Element;
-import io.github.andrey_953.electrical.element.Point;
-import io.github.andrey_953.electrical.event.ChangeDiagramEvent;
-import io.github.andrey_953.electrical.event.DiagramEvent;
+import io.github.andrey_953.electrical.electrical.element.Element;
+import io.github.andrey_953.electrical.electrical.element.Point;
+import io.github.andrey_953.electrical.electrical.event.ChangeDiagramEvent;
 
 import java.util.IdentityHashMap;
 import java.util.Map;

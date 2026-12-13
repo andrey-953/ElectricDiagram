@@ -8,7 +8,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import io.github.andrey_953.electrical.diagram.Diagram;
 import io.github.andrey_953.electrical.diagram.DiagramContext;
-import io.github.andrey_953.electrical.element.Point;
+import io.github.andrey_953.electrical.electrical.element.Point;
 
 public class DiagramWorldInput implements InputProcessor {
     private final DiagramContext context;

@@ -1,4 +1,4 @@
-package io.github.andrey_953.electrical.event;
+package io.github.andrey_953.electrical.electrical.event;
 
 @FunctionalInterface
 public interface DiagramListener {

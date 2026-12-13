@@ -2,30 +2,31 @@ package io.github.andrey_953.electrical.diagram;
 
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.ButtonGroup;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
 import io.github.andrey_953.electrical.*;
-import io.github.andrey_953.electrical.components.CurrentSource;
-import io.github.andrey_953.electrical.components.Diode;
-import io.github.andrey_953.electrical.components.Resistor;
-import io.github.andrey_953.electrical.components.VoltageSource;
+import io.github.andrey_953.electrical.electrical.components.CurrentSource;
+import io.github.andrey_953.electrical.electrical.components.Diode;
+import io.github.andrey_953.electrical.electrical.components.Resistor;
+import io.github.andrey_953.electrical.electrical.components.VoltageSource;
+import io.github.andrey_953.electrical.data.PacketBase;
 import io.github.andrey_953.electrical.diagram.view.*;
-import io.github.andrey_953.electrical.element.Element;
-import io.github.andrey_953.electrical.element.ElementDrawable;
-import io.github.andrey_953.electrical.element.ElementInfo;
-import io.github.andrey_953.electrical.element.ElementsPacket;
+import io.github.andrey_953.electrical.electrical.element.Element;
+import io.github.andrey_953.electrical.electrical.element.ElementDrawable;
+import io.github.andrey_953.electrical.electrical.element.ElementInfo;
+import io.github.andrey_953.electrical.electrical.element.ElementsPacket;
 import io.github.andrey_953.electrical.diagram.ui.UI;
 
 public class DiagramScreen implements Screen {
     private final SelectionState selection = new SelectionState();
-    private final List<ElementsPacket> packets = defaultPackets();
 
+    private List<ElementsPacket> packets;
     private DiagramContext context;
     private Diagram diagram;
 
@@ -33,7 +34,8 @@ public class DiagramScreen implements Screen {
     private Stage stage;
     private CircuitRenderer renderer;
 
-    @Override public void show() {
+    @Override
+    public void show() {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 500, 500);
         camera.update();
@@ -41,6 +43,8 @@ public class DiagramScreen implements Screen {
         diagram = new Diagram();
 
         context = new DiagramContext();
+        packets = new ArrayList<>();
+        createPackets();
 
         context.modeGroup = new ButtonGroup<>();
         context.modeGroup.setMaxCheckCount(1);
@@ -60,6 +64,16 @@ public class DiagramScreen implements Screen {
         stage.addActor(ui);
 
         Gdx.input.setInputProcessor(new InputMultiplexer(stage, context.input));
+    }
+
+    private void createPackets(){
+        packets.add(defaultPacket());
+
+        for (PacketBase.Packet packet: Drop.context.packets.getPackets()){
+            if (packet.getStatus() == PacketBase.PacketStatus.enable){
+                packets.add(packet.getPacket());
+            }
+        }
     }
 
     @Override
@@ -87,15 +101,13 @@ public class DiagramScreen implements Screen {
         stage.dispose();
     }
 
-    private static List<ElementsPacket> defaultPackets() {
-        return List.of(
-            packet("Basics", List.of(
+    private static ElementsPacket defaultPacket() {
+        return packet("Basics", List.of(
                 info("Resistor",       () -> new Resistor(1000f)),
                 info("Voltage Source", () -> new VoltageSource(5f)),
                 info("Current Source", () -> new CurrentSource(1e-3f)),
                 info("Diode", () -> new Diode(1e-6f, 0.1f))
-            ))
-        );
+            ));
     }
 
     private static ElementInfo info(String name, Supplier<Element> factory) {

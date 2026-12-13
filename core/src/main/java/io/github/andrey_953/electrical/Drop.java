@@ -6,6 +6,7 @@ import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import io.github.andrey_953.electrical.data.GlobalContext;
+import io.github.andrey_953.electrical.data.PacketBase;
 import io.github.andrey_953.electrical.diagram.DiagramScreen;
 import io.github.andrey_953.electrical.mod.Mod;
 
@@ -17,6 +18,7 @@ public class Drop extends Game {
         context = new GlobalContext();
         context.assets = new AssetManager();
         context.skin = new Skin(Gdx.files.internal("uiSkin.json"));
+        context.packets = new PacketBase();
 
         FileHandle packets = Gdx.files.local("packets/");
         if (!packets.exists()){
