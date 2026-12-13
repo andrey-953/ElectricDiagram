@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 
 import io.github.andrey_953.electrical.diagram.Diagram;
+import io.github.andrey_953.electrical.diagram.ui.input.PlacingElement;
 import io.github.andrey_953.electrical.electrical.element.Point;
 import io.github.andrey_953.electrical.diagram.DiagramContext;
 
@@ -26,11 +27,17 @@ public class CircuitRenderer {
 
     private final Diagram diagram;
 
+    private PlacingRender render;
+
     public CircuitRenderer(DiagramContext context) {
         this.camera = context.camera;
         this.diagram = context.diagram;
         this.selection = context.selection;
         font.getData().setScale(1.0f);
+
+        PlacingElement placing = new PlacingElement(context);
+        context.input.addProcessor(placing);
+        render = new PlacingRender(placing);
     }
 
     public void draw() {
@@ -44,6 +51,7 @@ public class CircuitRenderer {
         for (Diagram.ElementContainer e : diagram.getElements()) drawElement(e);
         for (Point p : diagram.getPoints())     drawPoint(p);
 
+        render.render(shapes);
         shapes.end();
 
         batch.setProjectionMatrix(camera.combined);
@@ -81,8 +89,6 @@ public class CircuitRenderer {
                 shapes.rectLine(a.x, a.y, b.x, b.y, 6f);
             }
         }
-        shapes.setColor(0.65f, 0.65f, 0.7f, 1f);
-        shapes.rectLine(a.x, a.y, b.x, b.y, 2f);
 
         e.drawable.draw(
             shapes,

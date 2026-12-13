@@ -7,6 +7,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import java.util.List;
 
 import io.github.andrey_953.electrical.diagram.DiagramContext;
+import io.github.andrey_953.electrical.diagram.view.PlacementMode;
 import io.github.andrey_953.electrical.diagram.view.SelectionState;
 import io.github.andrey_953.electrical.electrical.element.ElementInfo;
 import io.github.andrey_953.electrical.electrical.element.ElementsPacket;
@@ -40,6 +41,7 @@ public class ElementsTable extends Table {
                 @Override public void changed(ChangeEvent e, Actor a) {
                     if (!btn.isChecked()) return;
                     selection.info(info);
+                    context.mode = PlacementMode.PLACE_ELEMENT;
                 }
             });
             add(btn).fillX().pad(2).row();
