@@ -21,9 +21,8 @@ public class Diagram {
     private final ElectricalNetwork network;
     private final ElementDrawable defaultDrawable = ShapeRenderer::line;
 
-    public Diagram(@NonNull ElectricalNetwork network) {
-        Objects.requireNonNull(network, "network must not be null");
-        this.network = network;
+    public Diagram() {
+        this.network = new ElectricalNetwork();
     }
 
     public ElementContainer createElement(@NonNull ElementInfo info, Point input, Point output){
@@ -49,6 +48,12 @@ public class Diagram {
 
     public Vector2 getPosition(Point point){
         return pointPosition.get(point);
+    }
+
+    public void update(){
+        for (int i=0;i<10;++i){
+            network.update();
+        }
     }
 
     public Point createPoint(Vector2 position){
