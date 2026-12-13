@@ -13,6 +13,7 @@ import java.util.ServiceLoader;
 
 public class PacketsLoader{
     public Mod load(FileHandle file) {
+        Gdx.app.log("PacketsLoader", "Load mod: "+file.name());
         URL jarUrl;
         try {
             jarUrl = file.file().toURI().toURL();
