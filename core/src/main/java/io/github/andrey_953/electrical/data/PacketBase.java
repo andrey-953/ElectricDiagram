@@ -14,9 +14,11 @@ public class PacketBase {
     @Getter
     private final List<Packet> packets = new ArrayList<>();
 
-    public void addPacket(@NonNull Packet packet){
-        Objects.requireNonNull(packet, "packet must not be null");
+    public Packet addPacket(@NonNull ElementsPacket elementsPacket){
+        Objects.requireNonNull(elementsPacket, "packet must not be null");
+        Packet packet = new Packet(elementsPacket, PacketStatus.enable);
         packets.add(packet);
+        return packet;
     }
 
     public void changeStatus(Packet packet, PacketStatus status){
