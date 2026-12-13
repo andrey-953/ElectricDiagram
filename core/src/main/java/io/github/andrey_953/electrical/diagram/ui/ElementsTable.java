@@ -13,21 +13,15 @@ import io.github.andrey_953.electrical.element.ElementInfo;
 import io.github.andrey_953.electrical.element.ElementsPacket;
 
 public class ElementsTable extends Table {
-    public interface Listener {
-        void onElementSelected(ElementInfo info);
-    }
 
     private final Skin skin;
     private final SelectionState selection;
-    private final Listener listener;
-    private final ButtonGroup<TextButton> group = new ButtonGroup<>();
+    private final DiagramContext context;
 
-    public ElementsTable(DiagramContext context, List<ElementsPacket> packets, Listener listener) {
+    public ElementsTable(DiagramContext context, List<ElementsPacket> packets) {
+        this.context = context;
         this.skin = context.skin;
         this.selection = context.selection;
-        this.listener = listener;
-        group.setMinCheckCount(0);
-        group.setMaxCheckCount(1);
         build(packets);
     }
 
@@ -42,27 +36,21 @@ public class ElementsTable extends Table {
         add(header).grow().padTop(8).padBottom(4).row();
 
         for (ElementInfo info : packet.getElements()) {
-            TextButton btn = new TextButton(info.getName(), skin){
-                @Override
-                protected Drawable getBackgroundDrawable() {
-                    return super.getBackgroundDrawable();
-                }
-            };
+            TextButton btn = new TextButton(info.getName(), skin, "toggle");
             btn.addListener(new ChangeListener() {
                 @Override public void changed(ChangeEvent e, Actor a) {
                     if (!btn.isChecked()) return;
                     selection.info(info);
-                    listener.onElementSelected(info);
                 }
             });
-            group.add(btn);
             add(btn).fillX().pad(2).row();
+            context.modeGroup.add(btn);
         }
     }
 
-    public void clearSelection() {
-        for (TextButton btn : group.getButtons()) {
-            if (btn.isChecked()) btn.setChecked(false);
-        }
-    }
+//    public void clearSelection() {
+//        for (TextButton btn : context.modeGroup.getButtons()) {
+//            if (btn.isChecked()) btn.setChecked(false);
+//        }
+//    }
 }

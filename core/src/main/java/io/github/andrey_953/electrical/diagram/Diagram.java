@@ -26,7 +26,9 @@ public class Diagram {
         this.network = network;
     }
 
-    public ElementContainer createElement(ElementInfo info, Point input, Point output){
+    public ElementContainer createElement(@NonNull ElementInfo info, Point input, Point output){
+        Objects.requireNonNull(info, "info must not be null");
+
         Element element = info.create();
         element.setInput(input);
         element.setOutput(output);

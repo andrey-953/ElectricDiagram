@@ -3,8 +3,7 @@ package io.github.andrey_953.electrical.diagram.ui;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import io.github.andrey_953.electrical.element.Element;
-import io.github.andrey_953.electrical.element.Point;
+import io.github.andrey_953.electrical.diagram.Diagram;
 import io.github.andrey_953.electrical.diagram.DiagramContext;
 import io.github.andrey_953.electrical.diagram.view.SelectionState;
 
@@ -51,12 +50,13 @@ public class ParametersPanel extends Table {
 //            ampere.setText(p.isFixed() ? "(ground)" : null);
 //            return;
 //        }
-//        if (state.hasElement()) {
-//            Element element = state.getElement();
-//            double u = element.getVoltage();
-//            name.setText(element.getInfo().getName());
-//            voltage.setText(String.format("Voltage: %.4f V", u));
-//            ampere.setText(String.format("Ampere: %.4f A", element.getAmpere()));
-//        }
+        if (state.hasContainer()) {
+            Diagram.ElementContainer container = state.getContainer();
+
+            double u = container.element.getVoltage();
+            name.setText(container.info.getName());
+            voltage.setText(String.format("Voltage: %.4f V", u));
+            ampere.setText(String.format("Ampere: %.4f A", container.element.getAmpere()));
+        }
     }
 }

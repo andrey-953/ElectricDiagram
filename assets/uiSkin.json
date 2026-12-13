@@ -106,6 +106,10 @@ com.badlogic.gdx.scenes.scene2d.ui.Button$ButtonStyle: {
 		up: button_UI
 		down: button_down_UI
 	}
+	toggle: {
+		parent: default
+		checked: button_down_UI
+	}
 }
 com.badlogic.gdx.scenes.scene2d.ui.Label$LabelStyle: {
 	default: {
@@ -128,6 +132,10 @@ com.badlogic.gdx.scenes.scene2d.ui.SplitPane$SplitPaneStyle: {
 com.badlogic.gdx.scenes.scene2d.ui.TextButton$TextButtonStyle: {
 	default: {
 		parent: default
+		font: font
+	}
+	toggle: {
+		parent: toggle
 		font: font
 	}
 }
