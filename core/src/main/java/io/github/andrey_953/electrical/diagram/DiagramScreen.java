@@ -15,7 +15,7 @@ import io.github.andrey_953.electrical.electrical.components.CurrentSource;
 import io.github.andrey_953.electrical.electrical.components.Diode;
 import io.github.andrey_953.electrical.electrical.components.Resistor;
 import io.github.andrey_953.electrical.electrical.components.VoltageSource;
-import io.github.andrey_953.electrical.data.PacketBase;
+import io.github.andrey_953.electrical.data.ExtensionBase;
 import io.github.andrey_953.electrical.diagram.view.*;
 import io.github.andrey_953.electrical.electrical.element.Element;
 import io.github.andrey_953.electrical.electrical.element.ElementDrawable;
@@ -44,7 +44,8 @@ public class DiagramScreen implements Screen {
 
         context = new DiagramContext();
         packets = new ArrayList<>();
-        createPackets();
+
+        packets.add(defaultPacket());
 
         context.modeGroup = new ButtonGroup<>();
         context.modeGroup.setMaxCheckCount(1);
@@ -64,15 +65,16 @@ public class DiagramScreen implements Screen {
         stage.addActor(ui);
 
         Gdx.input.setInputProcessor(new InputMultiplexer(stage, context.input));
+
+        initExtension();
     }
 
-    private void createPackets(){
-        packets.add(defaultPacket());
-
-        for (PacketBase.Packet packet: Drop.context.packets.getPackets()){
-            if (packet.getStatus() == PacketBase.PacketStatus.enable){
-                packets.add(packet.getPacket());
+    private void initExtension(){
+        for (ExtensionBase.Packet packet: Drop.context.packets.getPackets()){
+            if (packet.getStatus() == ExtensionBase.PacketStatus.enable){
+                packets.addAll(packet.getPacket().getPackets());
             }
+            packet.getPacket().startDiagram(context);
         }
     }
 

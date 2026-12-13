@@ -2,7 +2,7 @@ package io.github.andrey_953.electrical;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
-import io.github.andrey_953.electrical.mod.Mod;
+import io.github.andrey_953.electrical.mod.Extension;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -12,7 +12,7 @@ import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
 
 public class PacketsLoader{
-    public Mod load(FileHandle file) {
+    public Extension load(FileHandle file) {
         Gdx.app.log("PacketsLoader", "Load mod: "+file.name());
         URL jarUrl;
         try {
@@ -21,18 +21,18 @@ public class PacketsLoader{
             Gdx.app.error("PacketsLoader", "Fail load file: " + file);
             throw new RuntimeException("Fail load file: " + file, e);
         }
-        ClassLoader parentLoader = Mod.class.getClassLoader();
+        ClassLoader parentLoader = Extension.class.getClassLoader();
 
         URLClassLoader loader = new URLClassLoader(new URL[]{jarUrl}, parentLoader);
         try {
-            ServiceLoader<Mod> serviceLoader = ServiceLoader.load(Mod.class, loader);
+            ServiceLoader<Extension> serviceLoader = ServiceLoader.load(Extension.class, loader);
 
-            Mod mod = null;
+            Extension extension = null;
             int count = 0;
-            for (Mod candidate : serviceLoader) {
+            for (Extension candidate : serviceLoader) {
                 count++;
-                if (mod == null) {
-                    mod = candidate;
+                if (extension == null) {
+                    extension = candidate;
                 } else {
                     Gdx.app.log("PacketsLoader",
                         "Found multiple Mod implementations in " + file
@@ -40,18 +40,18 @@ public class PacketsLoader{
                 }
             }
 
-            if (mod == null) {
+            if (extension == null) {
                 Gdx.app.error("PacketsLoader",
                     "No Mod implementation found in: " + file
                         + " (expected META-INF/services/"
-                        + Mod.class.getName() + ")");
+                        + Extension.class.getName() + ")");
                 loader.close();
                 return null;
             }
 
-            mod.init(Drop.context);
+            extension.init(Drop.context);
 
-            return mod;
+            return extension;
 
         } catch (IOException e) {
             try { loader.close(); } catch (IOException ignored) { }

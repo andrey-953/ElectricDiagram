@@ -27,7 +27,7 @@ public class CircuitRenderer {
 
     private final Diagram diagram;
 
-    private PlacingRender render;
+    private final PlacingRender render;
 
     public CircuitRenderer(DiagramContext context) {
         this.camera = context.camera;

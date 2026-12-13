@@ -4,7 +4,7 @@ import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 
 public class GlobalContext {
-    public PacketBase packets;
+    public ExtensionBase packets;
     public AssetManager assets;
     public Skin skin;
 }
