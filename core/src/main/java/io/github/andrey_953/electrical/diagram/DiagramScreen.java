@@ -11,11 +11,12 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import io.github.andrey_953.electrical.*;
+import io.github.andrey_953.electrical.data.PacketsBase;
+import io.github.andrey_953.electrical.data.ServiceBase;
 import io.github.andrey_953.electrical.electrical.components.CurrentSource;
 import io.github.andrey_953.electrical.electrical.components.Diode;
 import io.github.andrey_953.electrical.electrical.components.Resistor;
 import io.github.andrey_953.electrical.electrical.components.VoltageSource;
-import io.github.andrey_953.electrical.data.ExtensionBase;
 import io.github.andrey_953.electrical.diagram.view.*;
 import io.github.andrey_953.electrical.electrical.element.Element;
 import io.github.andrey_953.electrical.electrical.element.ElementDrawable;
@@ -46,6 +47,7 @@ public class DiagramScreen implements Screen {
         packets = new ArrayList<>();
 
         packets.add(defaultPacket());
+        addPackets();
 
         context.modeGroup = new ButtonGroup<>();
         context.modeGroup.setMaxCheckCount(1);
@@ -66,15 +68,21 @@ public class DiagramScreen implements Screen {
 
         Gdx.input.setInputProcessor(new InputMultiplexer(stage, context.input));
 
-        initExtension();
+        initService();
     }
 
-    private void initExtension(){
-        for (ExtensionBase.Packet packet: Drop.context.packets.getPackets()){
-            if (packet.getStatus() == ExtensionBase.PacketStatus.enable){
-                packets.addAll(packet.getPacket().getPackets());
+    private void addPackets(){
+        for (PacketsBase.PacketsEntry entry: Drop.context.packets.getEntries()){
+            if (entry.getStatus() == PacketsBase.PacketsStatus.enable){
+                packets.add(entry.packet);
             }
-            packet.getPacket().startDiagram(context);
+        }
+    }
+    private void initService(){
+        for (ServiceBase.ServiceEntry entry: Drop.context.services.getEntries()){
+            if (entry.getStatus() == ServiceBase.EntryStatus.enable){
+                entry.service.init(context);
+            }
         }
     }
 

@@ -3,6 +3,6 @@ package io.github.andrey_953.electrical.electrical.element;
 import java.util.List;
 
 public interface ElementsPacket {
-    String getName();
+    default String getName(){return getClass().getSimpleName();}
     List<ElementInfo> getElements();
 }
