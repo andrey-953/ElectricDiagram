@@ -1,24 +1,24 @@
-package io.github.andrey_953.electrical.diagram.ui.input;
+package io.github.andrey_953.electrical.diagram.service;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
+import io.avaje.spi.ServiceProvider;
 import io.github.andrey_953.electrical.diagram.DiagramContext;
+import io.github.andrey_953.electrical.diagram.render.PlacingRender;
 import io.github.andrey_953.electrical.diagram.view.PlacementMode;
 import io.github.andrey_953.electrical.electrical.element.Point;
 import lombok.Getter;
 
-public class PlacingElement extends InputAdapter {
-    private final DiagramContext context;
-    @Getter private boolean isDrag = false;
+@ServiceProvider(Service.class)
+public class PlacingService extends InputAdapter implements Service {
+    private DiagramContext context;
+    @Getter
+    private boolean isDrag = false;
     @Getter private final Vector2 start = new Vector2();
     @Getter private final Vector2 current = new Vector2();
     private final Vector3 tmp = new Vector3();
-
-    public PlacingElement(DiagramContext context) {
-        this.context = context;
-    }
 
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
@@ -72,5 +72,12 @@ public class PlacingElement extends InputAdapter {
             from, to
         );
         return true;
+    }
+
+    @Override
+    public void init(DiagramContext context) {
+        this.context = context;
+        context.input.addProcessor(this);
+        context.renderer.addRender(new PlacingRender(this));
     }
 }

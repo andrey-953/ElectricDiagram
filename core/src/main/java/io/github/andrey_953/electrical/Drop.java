@@ -10,7 +10,8 @@ import io.github.andrey_953.electrical.data.GlobalContext;
 import io.github.andrey_953.electrical.data.PacketsBase;
 import io.github.andrey_953.electrical.data.ServiceBase;
 import io.github.andrey_953.electrical.diagram.DiagramScreen;
-import io.github.andrey_953.electrical.loaders.ExtensionLoader;
+import io.github.andrey_953.electrical.loaders.ExternalLoader;
+import io.github.andrey_953.electrical.loaders.InternalLoader;
 
 public class Drop extends Game {
     public static GlobalContext context;
@@ -31,7 +32,8 @@ public class Drop extends Game {
         }
 
         try {
-            ExtensionLoader.load(packets.list());
+            InternalLoader.load();
+            ExternalLoader.load(packets.list());
         }catch (RuntimeException e){
             Gdx.app.error("Drop", "File load extension: " + e.getMessage());
         }

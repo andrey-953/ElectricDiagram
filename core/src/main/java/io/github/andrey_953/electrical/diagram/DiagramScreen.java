@@ -49,6 +49,7 @@ public class DiagramScreen implements Screen {
         packets.add(defaultPacket());
         addPackets();
 
+
         context.modeGroup = new ButtonGroup<>();
         context.modeGroup.setMaxCheckCount(1);
         context.modeGroup.setMinCheckCount(1);
@@ -58,9 +59,11 @@ public class DiagramScreen implements Screen {
         context.selection = selection;
         context.camera    = camera;
         context.diagram = diagram;
-        context.input = new InputMultiplexer(new DiagramWorldInput(context));
+        context.input = new InputMultiplexer();
 
         renderer = new CircuitRenderer(context);
+        context.renderer  = renderer;
+
 
         stage = new Stage(new ExtendViewport(750, 500));
         UI ui = new UI(context, stage, packets);

@@ -1,7 +1,7 @@
 package io.github.andrey_953.electrical.data;
 
 import com.badlogic.gdx.Gdx;
-import io.github.andrey_953.electrical.service.Service;
+import io.github.andrey_953.electrical.diagram.service.Service;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NonNull;
@@ -17,7 +17,7 @@ public class ServiceBase {
     }
 
     public ServiceEntry addService(Service service, EntryStatus status){
-        Gdx.app.debug("ServiceBase", "Add new service: "+service+" ("+status+")");
+        Gdx.app.debug("ServiceBase", "Add new service: "+service.getClass().getSimpleName()+" ("+status+")");
 
         ServiceEntry entry = new ServiceEntry(service, status);
         entries.add(entry);

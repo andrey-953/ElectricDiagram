@@ -9,8 +9,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 
+import com.badlogic.gdx.utils.Array;
 import io.github.andrey_953.electrical.diagram.Diagram;
-import io.github.andrey_953.electrical.diagram.ui.input.PlacingElement;
 import io.github.andrey_953.electrical.electrical.element.Point;
 import io.github.andrey_953.electrical.diagram.DiagramContext;
 
@@ -27,17 +27,13 @@ public class CircuitRenderer {
 
     private final Diagram diagram;
 
-    private final PlacingRender render;
+    private final Array<RenderService> services = new Array<>();
 
     public CircuitRenderer(DiagramContext context) {
         this.camera = context.camera;
         this.diagram = context.diagram;
         this.selection = context.selection;
         font.getData().setScale(1.0f);
-
-        PlacingElement placing = new PlacingElement(context);
-        context.input.addProcessor(placing);
-        render = new PlacingRender(placing);
     }
 
     public void draw() {
@@ -51,7 +47,10 @@ public class CircuitRenderer {
         for (Diagram.ElementContainer e : diagram.getElements()) drawElement(e);
         for (Point p : diagram.getPoints())     drawPoint(p);
 
-        render.render(shapes);
+        for (RenderService service: services){
+            service.draw(shapes);
+        }
+
         shapes.end();
 
         batch.setProjectionMatrix(camera.combined);
@@ -64,11 +63,6 @@ public class CircuitRenderer {
         Vector2 v = diagram.getPosition(p);
         if (v == null) return;
         double t = Math.max(-1f, Math.min(1f, p.getPotential() / 10f));
-
-//        if (p == selection.getPoint()) {
-//            shapes.setColor(1f, 1f, 0f, 1f);
-//            shapes.circle(v.x, v.y, POINT_R * 1.4f, 24);
-//        }
 
         shapes.setColor((float) (0.5 + 0.5 * t), 0.25f, (float) (0.5 - 0.5 * t), 1f);
         shapes.circle(v.x, v.y, POINT_R, 20);
@@ -96,13 +90,6 @@ public class CircuitRenderer {
         );
     }
 
-//    private void drawDrag() {
-//        Vector2 a = diagram.getPosition(location.getDragFrom());
-//        if (a == null) return;
-//        shapes.setColor(1f, 1f, 0f, 0.6f);
-//        shapes.rectLine(a.x, a.y, location.getDragX(), location.getDragY(), 2f);
-//    }
-
     private void drawLabels() {
         for (Point p : diagram.getPoints()) {
             Vector2 v = diagram.getPosition(p);
@@ -118,6 +105,10 @@ public class CircuitRenderer {
             font.draw(batch, container.info.getName(),
                     (a.x + b.x) / 2f + 8f, (a.y + b.y) / 2f + 4f);
         }
+    }
+
+    public void addRender(RenderService render){
+        services.add(render);
     }
 
     public void dispose() {

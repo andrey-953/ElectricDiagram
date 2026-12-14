@@ -9,6 +9,9 @@ dependencies {
   annotationProcessor "org.projectlombok:lombok:$lombokVersion"
   compileOnly "org.projectlombok:lombok:$lombokVersion"
 
+  annotationProcessor 'io.avaje:avaje-spi-service:1.0'
+  compileOnly 'io.avaje:avaje-spi-service:1.0'
+
   if(enableGraalNative == 'true') {
     implementation "io.github.berstanio:gdx-svmhelper-annotations:$graalHelperVersion"
   }

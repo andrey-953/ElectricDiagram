@@ -1,4 +1,4 @@
-package io.github.andrey_953.electrical.service;
+package io.github.andrey_953.electrical.diagram.service;
 
 import io.github.andrey_953.electrical.diagram.DiagramContext;
 
