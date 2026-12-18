@@ -24,14 +24,27 @@ public class ServiceBase {
         return entry;
     }
 
+    public void changeStatus(ServiceEntry entry, EntryStatus status){
+        entry.status = status;
+    }
+
+
+    public void changeStatus(ServiceEntry entry, boolean enable){
+        if (enable){
+            changeStatus(entry, EntryStatus.enable);
+        }else{
+            changeStatus(entry, EntryStatus.disable);
+        }
+    }
+
     @AllArgsConstructor
     public static class ServiceEntry{
         public final Service service;
         @Getter @NonNull
-        public EntryStatus status;
+        private EntryStatus status;
     }
 
-    public static enum EntryStatus{
+    public enum EntryStatus{
         disable, enable
     }
 }
