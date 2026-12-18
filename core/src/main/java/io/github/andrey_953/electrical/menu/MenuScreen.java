@@ -3,9 +3,14 @@ package io.github.andrey_953.electrical.menu;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
+import io.github.andrey_953.electrical.Drop;
+import io.github.andrey_953.electrical.diagram.DiagramScreen;
 import io.github.andrey_953.electrical.menu.ui.PacketsPanel;
 import io.github.andrey_953.electrical.menu.ui.ServicesPanel;
 
@@ -20,6 +25,17 @@ public class MenuScreen implements Screen {
         main.add(new PacketsPanel()).grow().pad(5);
         main.add(new ServicesPanel()).grow().pad(5);
         main.setFillParent(true);
+
+        TextButton button = new TextButton("Start", Drop.context.skin);
+        button.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                Drop.context.screen.setScreen(new DiagramScreen());
+            }
+        });
+        main.row();
+        main.add(button).colspan(2).growX();
+
         stage.addActor(main);
     }
 
