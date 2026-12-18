@@ -19,6 +19,7 @@ public class PlacingService extends InputAdapter implements Service {
     @Getter private final Vector2 start = new Vector2();
     @Getter private final Vector2 current = new Vector2();
     private final Vector3 tmp = new Vector3();
+    @Getter private Point nearestPoint;
 
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
@@ -30,8 +31,18 @@ public class PlacingService extends InputAdapter implements Service {
         }
         tmp.set(screenX, screenY, 0);
         context.camera.unproject(tmp);
+
         start.set(tmp.x, tmp.y);
-        current.set(tmp.x, tmp.y);
+        nearestPoint = context.diagram.findPoint(start, 10);
+
+        current.set(start);
+        if (nearestPoint != null){
+            start.set(
+                context.diagram
+                    .getPosition(nearestPoint)
+            );
+        }
+
 
         isDrag = true;
         return true;
@@ -42,7 +53,19 @@ public class PlacingService extends InputAdapter implements Service {
         tmp.set(screenX, screenY, 0);
         context.camera.unproject(tmp);
         current.set(tmp.x, tmp.y);
+
+        nearestPoint = context.diagram.findPoint(current, 10);
         return isDrag;
+    }
+
+    @Override
+    public boolean mouseMoved(int screenX, int screenY) {
+        tmp.set(screenX, screenY, 0);
+        context.camera.unproject(tmp);
+        current.set(tmp.x, tmp.y);
+
+        nearestPoint = context.diagram.findPoint(current, 10);
+        return false;
     }
 
     @Override
@@ -60,16 +83,16 @@ public class PlacingService extends InputAdapter implements Service {
         if (from == null){
             from = context.diagram.createPoint(start);
         }
-        Point to = context.diagram.findPoint(current, 10);
-        if (to == null){
-            to = context.diagram.createPoint(current);
+        nearestPoint = context.diagram.findPoint(current, 10);
+        if (nearestPoint == null){
+            nearestPoint = context.diagram.createPoint(current);
         }
-        if (to == from){
+        if (nearestPoint == from){
             return false;
         }
         context.diagram.createElement(
             context.selection.getInfo(),
-            from, to
+            from, nearestPoint
         );
         return true;
     }
@@ -78,6 +101,11 @@ public class PlacingService extends InputAdapter implements Service {
     public void init(DiagramContext context) {
         this.context = context;
         context.input.addProcessor(this);
-        context.renderer.addRender(new PlacingRender(this));
+        context.renderer.addRender(
+            new PlacingRender(
+                context,
+                this
+            )
+        );
     }
 }
