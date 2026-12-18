@@ -3,7 +3,6 @@ package io.github.andrey_953.electrical;
 import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
@@ -26,10 +25,7 @@ public class Drop extends Game {
         context.skin = new Skin(Gdx.files.internal("uiSkin.json"));
         context.services = new ServiceBase();
         context.packets = new PacketsBase();
-        context.screen = screen -> {
-            Drop.this.setScreen(screen);
-            return true;
-        };
+        context.screen = Drop.this::setScreen;
 
         FileHandle packets = Gdx.files.local("packets/");
         if (!packets.exists()){

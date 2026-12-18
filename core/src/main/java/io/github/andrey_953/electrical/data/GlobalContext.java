@@ -12,6 +12,6 @@ public class GlobalContext {
     public ScreenManger screen;
 
     public interface ScreenManger{
-        boolean setScreen(Screen screen);
+        void setScreen(Screen screen);
     }
 }
