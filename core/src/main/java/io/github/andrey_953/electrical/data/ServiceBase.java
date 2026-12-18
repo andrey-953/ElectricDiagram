@@ -17,7 +17,7 @@ public class ServiceBase {
     }
 
     public ServiceEntry addService(Service service, EntryStatus status){
-        Gdx.app.debug("ServiceBase", "Add new service: "+service.getClass().getSimpleName()+" ("+status+")");
+        Gdx.app.debug("ServiceBase", "Add new service: "+service.name()+" ("+status+")");
 
         ServiceEntry entry = new ServiceEntry(service, status);
         entries.add(entry);

@@ -18,7 +18,7 @@ public class PacketsBase {
     }
 
     public PacketsEntry addPacket(ElementsPacket packet, PacketsStatus status){
-        Gdx.app.debug("ServiceBase", "Add new packet: "+packet+" ("+status+")");
+        Gdx.app.debug("PacketsBase", "Add new packet: "+packet.getName()+" ("+status+")");
 
         PacketsEntry entry = new PacketsEntry(packet, status);
         entries.add(entry);
