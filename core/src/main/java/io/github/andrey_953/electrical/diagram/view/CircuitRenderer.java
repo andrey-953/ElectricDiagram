@@ -15,8 +15,10 @@ import io.github.andrey_953.electrical.electrical.element.Point;
 import io.github.andrey_953.electrical.diagram.DiagramContext;
 
 public class CircuitRenderer {
+    private final float GRID_SIZE = 150;
     private static final float POINT_R = 10f;
     public static final Color BG = new Color(0.10f, 0.11f, 0.13f, 1f);
+    public static final Color GC = new Color(0.15f, 0.16f, 0.18f, 1f);
 
     private final ShapeRenderer shapes = new ShapeRenderer();
     private final SpriteBatch batch = new SpriteBatch();
@@ -44,6 +46,8 @@ public class CircuitRenderer {
         shapes.setProjectionMatrix(camera.combined);
         shapes.begin(ShapeRenderer.ShapeType.Filled);
 
+        drawGrid();
+
         for (Diagram.ElementContainer e : diagram.getElements()) drawElement(e);
         for (Point p : diagram.getPoints())     drawPoint(p);
 
@@ -57,6 +61,30 @@ public class CircuitRenderer {
         batch.begin();
         drawLabels();
         batch.end();
+    }
+
+    private void drawGrid() {
+        float halfW = camera.viewportWidth  * 0.5f * camera.zoom;
+        float halfH = camera.viewportHeight * 0.5f * camera.zoom;
+
+        float cx = camera.position.x;
+        float cy = camera.position.y;
+
+        int left   = (int) Math.floor((cx - halfW) / GRID_SIZE);
+        int right  = (int) Math.ceil ((cx + halfW) / GRID_SIZE);
+        int bottom = (int) Math.floor((cy - halfH) / GRID_SIZE);
+        int top    = (int) Math.ceil ((cy + halfH) / GRID_SIZE);
+
+        shapes.setColor(GC);
+        for (int col = left; col <= right; ++col) {
+            float x = col * GRID_SIZE;
+            shapes.rectLine(x, bottom * GRID_SIZE, x, top * GRID_SIZE, 3);
+        }
+
+        for (int row = bottom; row <= top; ++row) {
+            float y = row * GRID_SIZE;
+            shapes.rectLine(left * GRID_SIZE, y, right * GRID_SIZE, y, 3);
+        }
     }
 
     private void drawPoint(Point p) {
