@@ -5,7 +5,7 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import io.avaje.spi.ServiceProvider;
-import io.github.andrey_953.electrical.diagram.DiagramContext;
+import io.github.andrey_953.electrical.diagram.diagram.DiagramContext;
 import io.github.andrey_953.electrical.diagram.render.PlacingRender;
 import io.github.andrey_953.electrical.diagram.view.PlacementMode;
 import io.github.andrey_953.electrical.electrical.element.Point;
@@ -33,7 +33,7 @@ public class PlacingService extends InputAdapter implements Service {
         context.camera.unproject(tmp);
 
         start.set(tmp.x, tmp.y);
-        nearestPoint = context.diagram.findPoint(start, 15);
+        nearestPoint = context.diagram.searcher.findPoint(start, 15);
 
         current.set(start);
         if (nearestPoint != null){
@@ -54,7 +54,7 @@ public class PlacingService extends InputAdapter implements Service {
         context.camera.unproject(tmp);
         current.set(tmp.x, tmp.y);
 
-        nearestPoint = context.diagram.findPoint(current, 15);
+        nearestPoint = context.diagram.searcher.findPoint(current, 15);
         return isDrag;
     }
 
@@ -64,7 +64,7 @@ public class PlacingService extends InputAdapter implements Service {
         context.camera.unproject(tmp);
         current.set(tmp.x, tmp.y);
 
-        nearestPoint = context.diagram.findPoint(current, 15);
+        nearestPoint = context.diagram.searcher.findPoint(current, 15);
         return false;
     }
 
@@ -79,11 +79,11 @@ public class PlacingService extends InputAdapter implements Service {
         context.camera.unproject(tmp);
         current.set(tmp.x, tmp.y);
 
-        Point from = context.diagram.findPoint(start, 15);
+        Point from = context.diagram.searcher.findPoint(start, 15);
         if (from == null){
             from = context.diagram.createPoint(start);
         }
-        nearestPoint = context.diagram.findPoint(current, 15);
+        nearestPoint = context.diagram.searcher.findPoint(current, 15);
         if (nearestPoint == null){
             nearestPoint = context.diagram.createPoint(current);
         }

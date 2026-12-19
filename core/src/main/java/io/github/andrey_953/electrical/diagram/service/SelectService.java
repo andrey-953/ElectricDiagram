@@ -4,8 +4,8 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import io.avaje.spi.ServiceProvider;
-import io.github.andrey_953.electrical.diagram.Diagram;
-import io.github.andrey_953.electrical.diagram.DiagramContext;
+import io.github.andrey_953.electrical.diagram.diagram.Diagram;
+import io.github.andrey_953.electrical.diagram.diagram.DiagramContext;
 import io.github.andrey_953.electrical.diagram.view.PlacementMode;
 
 @ServiceProvider(Service.class)
@@ -29,7 +29,7 @@ public class SelectService extends InputAdapter implements Service{
         context.camera.unproject(vec3);
 
         vec2.set(vec3.x, vec3.y);
-        Diagram.ElementContainer element = context.diagram.findElement(vec2, 15);
+        Diagram.ElementContainer element = context.diagram.searcher.findElement(vec2, 15);
 
         if (element == null){
             return false;

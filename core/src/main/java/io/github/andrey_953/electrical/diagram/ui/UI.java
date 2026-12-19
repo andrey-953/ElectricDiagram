@@ -6,7 +6,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 
 import java.util.List;
 
-import io.github.andrey_953.electrical.diagram.DiagramContext;
+import io.github.andrey_953.electrical.diagram.diagram.DiagramContext;
 import io.github.andrey_953.electrical.diagram.view.PlacementMode;
 import io.github.andrey_953.electrical.electrical.element.ElementsPacket;
 

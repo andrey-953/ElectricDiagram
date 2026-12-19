@@ -10,13 +10,13 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 
 import com.badlogic.gdx.utils.Array;
-import io.github.andrey_953.electrical.diagram.Diagram;
+import io.github.andrey_953.electrical.diagram.diagram.Diagram;
 import io.github.andrey_953.electrical.electrical.element.Point;
-import io.github.andrey_953.electrical.diagram.DiagramContext;
+import io.github.andrey_953.electrical.diagram.diagram.DiagramContext;
 
 public class CircuitRenderer {
-    private final float GRID_SIZE = 150;
-    private static final float POINT_R = 10f;
+    private static final float GRID_SIZE = 150;
+    private static final float POINT_R = 4f;
     public static final Color BG = new Color(0.10f, 0.11f, 0.13f, 1f);
     public static final Color GC = new Color(0.15f, 0.16f, 0.18f, 1f);
 
@@ -111,7 +111,7 @@ public class CircuitRenderer {
                 shapes.rectLine(a.x, a.y, b.x, b.y, 6f);
             }
         }
-
+        shapes.setColor(Color.WHITE);
         e.drawable.draw(
             shapes,
             a, b

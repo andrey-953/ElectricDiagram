@@ -1,8 +1,8 @@
-package io.github.andrey_953.electrical.diagram;
+package io.github.andrey_953.electrical.diagram.diagram;
 
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.utils.Null;
+import com.badlogic.gdx.utils.Array;
 import io.github.andrey_953.electrical.electrical.ElectricalNetwork;
 import io.github.andrey_953.electrical.electrical.element.Element;
 import io.github.andrey_953.electrical.electrical.element.ElementInfo;
@@ -16,13 +16,15 @@ import java.util.*;
 import java.util.function.Function;
 
 public class Diagram {
-    @Getter private final List<ElementContainer> elements = new ArrayList<>();
-    private final Map<Point, Vector2> pointPosition = new IdentityHashMap<>();
-    private final ElectricalNetwork network;
+    @Getter public final DiagramSearcher searcher;
+    final Array<ElementContainer> elements = new Array<>();
+    final Map<Point, Vector2> pointPosition = new IdentityHashMap<>();
+    final ElectricalNetwork network;
     private final ElementDrawable defaultDrawable = ShapeRenderer::line;
 
     public Diagram() {
         this.network = new ElectricalNetwork();
+        searcher = new DiagramSearcher(this);
     }
 
     public ElementContainer createElement(@NonNull ElementInfo info, Point input, Point output){
@@ -68,7 +70,7 @@ public class Diagram {
     }
 
     public void remove(ElementContainer elementContainer){
-        elements.remove(elementContainer);
+        elements.removeValue(elementContainer, true);
         network.removeElement(elementContainer.element);
     }
 
@@ -76,48 +78,8 @@ public class Diagram {
         return network.getPoints();
     }
 
-    @Null
-    public Point findPoint(Vector2 point, float dist) {
-        return pointPosition.entrySet().stream()
-            .filter(entry ->
-                entry.getValue().dst2(point) <= dist*dist
-            ).map(Map.Entry::getKey)
-            .findFirst().orElse(null);
-    }
-
-    @Null
-    public Point findPoint(float x, float y, float dist) {
-        return pointPosition.entrySet().stream()
-            .filter(entry ->
-                entry.getValue().dst2(x, y) <= dist*dist
-            ).map(Map.Entry::getKey)
-            .findFirst().orElse(null);
-    }
-
-    @Null
-    public ElementContainer findElement(Vector2 point, float dist) {
-        return elements.stream()
-            .filter(entry ->
-                distElement(entry, point, dist)
-            ).findFirst().orElse(null);
-    }
-
-    private boolean distElement(ElementContainer element, Vector2 point, float dist) {
-        Vector2 dir = new Vector2(element.getInput()).sub(element.getOutput());
-        float len = dir.len();
-
-        if (len < 1e-6f) {
-            return point.dst2(element.getOutput()) <= dist * dist;
-        }
-
-        Vector2 u = dir.scl(1f / len);
-        Vector2 p = point.cpy().sub(element.getOutput());
-
-        float perp = Math.abs(u.x * p.y - u.y * p.x);
-        if (perp > dist) return false;
-
-        float along = u.dot(p);
-        return along >= -dist && along <= len + dist;
+    public Iterable<ElementContainer> getElements(){
+        return elements;
     }
 
     @AllArgsConstructor

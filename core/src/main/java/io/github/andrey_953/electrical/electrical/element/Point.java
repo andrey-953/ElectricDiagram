@@ -1,9 +1,11 @@
 package io.github.andrey_953.electrical.electrical.element;
 
+import com.badlogic.gdx.math.MathUtils;
 import lombok.Getter;
 import lombok.NonNull;
 
 public class Point {
+    private static final double MAX_DELTA = 10f;
     @Getter private double potential = 0;
     @Getter private boolean fixed = false;
     private double ampere = 0;
@@ -34,7 +36,9 @@ public class Point {
 
     public void update(double eps){
         if (fixed) return;
-        potential -= ampere/derivativeAmpere*eps;
+        double delta = ampere/derivativeAmpere*eps;
+        delta = MathUtils.clamp(delta, -MAX_DELTA, MAX_DELTA);
+        potential -= delta;
         reset();
     }
     public void reset(){

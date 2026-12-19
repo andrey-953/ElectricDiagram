@@ -1,7 +1,7 @@
 package io.github.andrey_953.electrical.diagram.view;
 
 import com.badlogic.gdx.Gdx;
-import io.github.andrey_953.electrical.diagram.Diagram;
+import io.github.andrey_953.electrical.diagram.diagram.Diagram;
 import io.github.andrey_953.electrical.electrical.element.ElementInfo;
 import lombok.Getter;
 

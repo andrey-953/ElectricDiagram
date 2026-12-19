@@ -3,7 +3,7 @@ package io.github.andrey_953.electrical.diagram.service;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import io.avaje.spi.ServiceProvider;
-import io.github.andrey_953.electrical.diagram.DiagramContext;
+import io.github.andrey_953.electrical.diagram.diagram.DiagramContext;
 
 @ServiceProvider(Service.class)
 public class DeleteService extends InputAdapter implements Service {

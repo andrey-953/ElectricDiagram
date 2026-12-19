@@ -1,4 +1,4 @@
-package io.github.andrey_953.electrical.diagram;
+package io.github.andrey_953.electrical.diagram.diagram;
 
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.OrthographicCamera;

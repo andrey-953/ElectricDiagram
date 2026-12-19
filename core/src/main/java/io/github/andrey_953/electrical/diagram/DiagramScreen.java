@@ -12,6 +12,8 @@ import java.util.function.Supplier;
 
 import io.github.andrey_953.electrical.*;
 import io.github.andrey_953.electrical.data.Base;
+import io.github.andrey_953.electrical.diagram.diagram.Diagram;
+import io.github.andrey_953.electrical.diagram.diagram.DiagramContext;
 import io.github.andrey_953.electrical.diagram.service.Service;
 import io.github.andrey_953.electrical.electrical.components.CurrentSource;
 import io.github.andrey_953.electrical.electrical.components.Diode;
