@@ -94,6 +94,32 @@ public class Diagram {
             .findFirst().orElse(null);
     }
 
+    @Null
+    public ElementContainer findElement(Vector2 point, float dist) {
+        return elements.stream()
+            .filter(entry ->
+                distElement(entry, point, dist)
+            ).findFirst().orElse(null);
+    }
+
+    private boolean distElement(ElementContainer element, Vector2 point, float dist) {
+        Vector2 dir = new Vector2(element.getInput()).sub(element.getOutput());
+        float len = dir.len();
+
+        if (len < 1e-6f) {
+            return point.dst2(element.getOutput()) <= dist * dist;
+        }
+
+        Vector2 u = dir.scl(1f / len);
+        Vector2 p = point.cpy().sub(element.getOutput());
+
+        float perp = Math.abs(u.x * p.y - u.y * p.x);
+        if (perp > dist) return false;
+
+        float along = u.dot(p);
+        return along >= -dist && along <= len + dist;
+    }
+
     @AllArgsConstructor
     public static class ElementContainer {
         @NonNull public final Element element;
