@@ -11,8 +11,8 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import io.github.andrey_953.electrical.*;
-import io.github.andrey_953.electrical.data.PacketsBase;
-import io.github.andrey_953.electrical.data.ServiceBase;
+import io.github.andrey_953.electrical.data.Base;
+import io.github.andrey_953.electrical.diagram.service.Service;
 import io.github.andrey_953.electrical.electrical.components.CurrentSource;
 import io.github.andrey_953.electrical.electrical.components.Diode;
 import io.github.andrey_953.electrical.electrical.components.Resistor;
@@ -75,16 +75,16 @@ public class DiagramScreen implements Screen {
     }
 
     private void addPackets(){
-        for (PacketsBase.PacketsEntry entry: Drop.context.packets.getEntries()){
-            if (entry.getStatus() == PacketsBase.PacketsStatus.enable){
-                packets.add(entry.packet);
+        for (Base.Entry<ElementsPacket> entry: Drop.context.packets.getIterable()){
+            if (entry.getStatus() == Base.Status.enable){
+                packets.add(entry.entry);
             }
         }
     }
     private void initService(){
-        for (ServiceBase.ServiceEntry entry: Drop.context.services.getEntries()){
-            if (entry.getStatus() == ServiceBase.EntryStatus.enable){
-                entry.service.init(context);
+        for (Base.Entry<Service> entry: Drop.context.services.getIterable()){
+            if (entry.getStatus() == Base.Status.enable){
+                entry.entry.init(context);
             }
         }
     }

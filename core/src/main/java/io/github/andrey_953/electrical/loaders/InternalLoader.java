@@ -14,10 +14,10 @@ public class InternalLoader {
         ClassLoader loader = InternalLoader.class.getClassLoader();
         try {
             for (Service service : ServiceLoader.load(Service.class, loader)) {
-                Drop.context.services.addService(service);
+                Drop.context.services.save(service);
             }
             for (ElementsPacket packet : ServiceLoader.load(ElementsPacket.class, loader)) {
-                Drop.context.packets.addPacket(packet);
+                Drop.context.packets.save(packet);
             }
         } catch (ServiceConfigurationError e) {
             Gdx.app.error("InternalLoader","Service configuration error", e);

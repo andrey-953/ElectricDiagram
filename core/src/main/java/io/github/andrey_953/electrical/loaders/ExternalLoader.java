@@ -38,12 +38,12 @@ public class ExternalLoader {
         try {
             for (Service service : ServiceLoader.load(Service.class, loader)) {
                 if (service.getClass().getClassLoader() == loader) {
-                    Drop.context.services.addService(service);
+                    Drop.context.services.save(service);
                 }
             }
             for (ElementsPacket packet : ServiceLoader.load(ElementsPacket.class, loader)) {
                 if (packet.getClass().getClassLoader() == loader) {
-                    Drop.context.packets.addPacket(packet);
+                    Drop.context.packets.save(packet);
                 }
             }
         } catch (ServiceConfigurationError e) {

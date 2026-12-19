@@ -22,8 +22,8 @@ public class MenuScreen implements Screen {
 //        stage.setDebugAll(true);
 
         Table main = new Table();
-        main.add(new PacketsPanel()).grow().pad(5);
-        main.add(new ServicesPanel()).grow().pad(5);
+        main.add(new PacketsPanel()).grow().uniformX().pad(5);
+        main.add(new ServicesPanel()).grow().uniformX().pad(5);
         main.setFillParent(true);
 
         TextButton button = new TextButton("Start", Drop.context.skin);
