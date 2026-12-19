@@ -56,3 +56,17 @@ button_down
   orig: 64, 64
   offset: 0, 0
   index: -1
+icon_checkmark
+  rotate: false
+  xy: 67, 250
+  size: 20, 18
+  orig: 20, 18
+  offset: 0, 0
+  index: -1
+icon_cross
+  rotate: false
+  xy: 1, 58
+  size: 18, 18
+  orig: 18, 18
+  offset: 0, 0
+  index: -1

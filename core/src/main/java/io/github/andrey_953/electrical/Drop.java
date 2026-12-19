@@ -9,9 +9,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import io.github.andrey_953.electrical.data.GlobalContext;
 import io.github.andrey_953.electrical.data.PacketsBase;
 import io.github.andrey_953.electrical.data.ServiceBase;
-import io.github.andrey_953.electrical.diagram.DiagramScreen;
 import io.github.andrey_953.electrical.loaders.ExternalLoader;
 import io.github.andrey_953.electrical.loaders.InternalLoader;
+import io.github.andrey_953.electrical.menu.MenuScreen;
 
 public class Drop extends Game {
     public static GlobalContext context;
@@ -25,6 +25,7 @@ public class Drop extends Game {
         context.skin = new Skin(Gdx.files.internal("uiSkin.json"));
         context.services = new ServiceBase();
         context.packets = new PacketsBase();
+        context.screen = Drop.this::setScreen;
 
         FileHandle packets = Gdx.files.local("packets/");
         if (!packets.exists()){
@@ -38,7 +39,7 @@ public class Drop extends Game {
             Gdx.app.error("Drop", "File load extension: " + e.getMessage());
         }
 
-        setScreen(new DiagramScreen());
+        setScreen(new MenuScreen());
     }
 
     @Override

@@ -25,14 +25,27 @@ public class PacketsBase {
         return entry;
     }
 
+    public void changeStatus(PacketsEntry entry, PacketsStatus status){
+        entry.status = status;
+    }
+
+
+    public void changeStatus(PacketsEntry entry, boolean enable){
+        if (enable){
+            changeStatus(entry, PacketsStatus.enable);
+        }else{
+            changeStatus(entry, PacketsStatus.disable);
+        }
+    }
+
     @AllArgsConstructor
     public static class PacketsEntry{
         public final ElementsPacket packet;
         @Getter @NonNull
-        public PacketsStatus status;
+        private PacketsStatus status;
     }
 
-    public static enum PacketsStatus{
+    public enum PacketsStatus{
         disable, enable
     }
 }
