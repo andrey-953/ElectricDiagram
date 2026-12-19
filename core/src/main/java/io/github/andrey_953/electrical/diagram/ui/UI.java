@@ -25,7 +25,7 @@ public class UI extends Table {
         this.elementsTable = new ElementsTable(context, packets);
 
         this.selectBtn = createModeButton("Select", () -> context.mode = PlacementMode.SELECT);
-        this.pointBtn  = createModeButton("Point",  () -> context.mode = PlacementMode.PLACE_POINT);
+        this.pointBtn  = createModeButton("Move",  () -> context.mode = PlacementMode.MOVE);
 
         build(context);
     }

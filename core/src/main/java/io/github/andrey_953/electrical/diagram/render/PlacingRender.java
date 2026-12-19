@@ -19,7 +19,7 @@ public class PlacingRender implements RenderService {
 
     @Override
     public void draw(ShapeRenderer renderer) {
-        if (context.mode != PlacementMode.PLACE_ELEMENT){
+        if (context.mode != PlacementMode.PLACE){
             return;
         }
 

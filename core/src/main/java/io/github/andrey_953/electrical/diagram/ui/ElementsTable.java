@@ -41,7 +41,7 @@ public class ElementsTable extends Table {
                 @Override public void changed(ChangeEvent e, Actor a) {
                     if (!btn.isChecked()) return;
                     selection.info(info);
-                    context.mode = PlacementMode.PLACE_ELEMENT;
+                    context.mode = PlacementMode.PLACE;
                 }
             });
             add(btn).fillX().pad(2).row();

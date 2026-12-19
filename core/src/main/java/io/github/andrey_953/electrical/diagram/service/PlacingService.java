@@ -23,7 +23,7 @@ public class PlacingService extends InputAdapter implements Service {
 
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
-        if (context.mode != PlacementMode.PLACE_ELEMENT){
+        if (context.mode != PlacementMode.PLACE){
             return false;
         }
         if (isDrag || button != Input.Buttons.LEFT){

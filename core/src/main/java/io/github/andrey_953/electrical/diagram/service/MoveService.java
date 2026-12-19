@@ -23,7 +23,7 @@ public class MoveService implements Service{
                     return false;
                 }
                 if (button != Input.Buttons.RIGHT){
-                    if (context.mode != PlacementMode.SELECT || button!=Input.Buttons.LEFT){
+                    if (context.mode != PlacementMode.MOVE || button!=Input.Buttons.LEFT){
                         return false;
                     }
                 }
