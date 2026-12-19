@@ -72,7 +72,7 @@ public class Diagram {
         network.removeElement(elementContainer.element);
     }
 
-    public List<Point> getPoints() {
+    public Iterable<Point> getPoints() {
         return network.getPoints();
     }
 
