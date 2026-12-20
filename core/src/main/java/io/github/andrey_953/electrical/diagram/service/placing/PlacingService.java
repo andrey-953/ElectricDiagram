@@ -1,4 +1,4 @@
-package io.github.andrey_953.electrical.diagram.service;
+package io.github.andrey_953.electrical.diagram.service.placing;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
@@ -6,7 +6,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import io.avaje.spi.ServiceProvider;
 import io.github.andrey_953.electrical.diagram.diagram.DiagramContext;
-import io.github.andrey_953.electrical.diagram.render.PlacingRender;
+import io.github.andrey_953.electrical.diagram.service.Service;
 import io.github.andrey_953.electrical.diagram.view.PlacementMode;
 import io.github.andrey_953.electrical.electrical.element.Point;
 import lombok.Getter;
