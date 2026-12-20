@@ -19,9 +19,9 @@ public class DeleteService extends InputAdapter implements Service {
         switch (keycode){
             case Input.Keys.DEL:
             case Input.Keys.FORWARD_DEL:
-                if (context.selection.hasContainer()){
+                if (context.selection.hasElements()){
                     context.diagram.remove(
-                        context.selection.getContainer()
+                        context.selection.getElements()
                     );
                     context.selection.clear();
                     return true;

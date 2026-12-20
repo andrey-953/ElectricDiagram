@@ -34,6 +34,14 @@ public class ElectricalNetwork {
         graph.refresh();
     }
 
+    public void removeElementAll(Iterable<Element> elements) {
+        Gdx.app.debug("DiagramGraph", "Remove element");
+        for (Element element: elements){
+            this.elements.removeValue(element, true);
+        }
+        graph.refresh();
+    }
+
     public void removePoint(Point point) {
         Gdx.app.debug("DiagramGraph", "Remove point");
         points.removeValue(point, true);

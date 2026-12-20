@@ -1,10 +1,11 @@
 package io.github.andrey_953.electrical.diagram.diagram;
 
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Null;
 import io.github.andrey_953.electrical.electrical.element.Point;
 
-import java.util.Arrays;
 import java.util.Map;
 
 public class DiagramSearcher {
@@ -34,10 +35,10 @@ public class DiagramSearcher {
 
     @Null
     public Diagram.ElementContainer findElement(Vector2 point, float dist) {
-        return Arrays.stream(diagram.elements.items)
-            .filter(entry ->
-                distElement(entry, point, dist)
-            ).findFirst().orElse(null);
+        for (Diagram.ElementContainer entry: diagram.elements) {
+            if (distElement(entry, point, dist)) return entry;
+        }
+        return null;
     }
 
     private boolean distElement(Diagram.ElementContainer element, Vector2 point, float dist) {
@@ -56,5 +57,20 @@ public class DiagramSearcher {
 
         float along = u.dot(p);
         return along >= -dist && along <= len + dist;
+    }
+
+    public Array<Diagram.ElementContainer> findElements(Rectangle rectangle){
+        Array<Diagram.ElementContainer> elements = new Array<>();
+
+        for (Diagram.ElementContainer element: diagram.elements){
+            Vector2 out = element.getOutput();
+            Vector2 inp = element.getInput();
+
+            if (rectangle.contains(out)
+                && rectangle.contains(inp)){
+                elements.add(element);
+            }
+        }
+        return elements;
     }
 }

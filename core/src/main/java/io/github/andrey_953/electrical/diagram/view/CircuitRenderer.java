@@ -41,6 +41,7 @@ public class CircuitRenderer {
     public void draw() {
         Gdx.gl.glClearColor(BG.r, BG.g, BG.b, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        Gdx.gl.glEnable(GL20.GL_BLEND);
         camera.update();
 
         shapes.setProjectionMatrix(camera.combined);
@@ -105,8 +106,8 @@ public class CircuitRenderer {
         Vector2 a = e.getInput();
         Vector2 b = e.getOutput();
 
-        if (selection.hasContainer()){
-            if (e.element == selection.getContainer().element) {
+        if (selection.hasElements()){
+            if (selection.isSelected(e)) {
                 shapes.setColor(1f, 1f, 0f, 0.7f);
                 shapes.rectLine(a.x, a.y, b.x, b.y, 6f);
             }

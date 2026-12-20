@@ -6,11 +6,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.ButtonGroup;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 
+import io.github.andrey_953.electrical.diagram.ui.UI;
 import io.github.andrey_953.electrical.diagram.view.CircuitRenderer;
 import io.github.andrey_953.electrical.diagram.view.PlacementMode;
 import io.github.andrey_953.electrical.diagram.view.SelectionState;
 
 public class DiagramContext {
+    public UI ui;
     public Skin skin;
     public CircuitRenderer renderer;
     public SelectionState selection;

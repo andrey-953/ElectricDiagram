@@ -37,26 +37,17 @@ public class ParametersPanel extends Table {
     }
 
     public void updateInformation(){
-        if (state.isEmpty()) {
-            name.setText("Nothing selected");
-            voltage.setText(null);
-            ampere.setText(null);
-            return;
-        }
-//        if (state.hasPoint()) {
-//            Point p = state.getPoint();
-//            name.setText("Point");
-//            voltage.setText(String.format("Potential: %.4f V", p.getPotential()));
-//            ampere.setText(p.isFixed() ? "(ground)" : null);
-//            return;
-//        }
-        if (state.hasContainer()) {
-            Diagram.ElementContainer container = state.getContainer();
+        if (state.hasElements()) {
+            Diagram.ElementContainer container = state.getElements().first();
 
             double u = container.element.getVoltage();
             name.setText(container.info.getName());
             voltage.setText(String.format("Voltage: %.4f V", u));
             ampere.setText(String.format("Ampere: %.4f A", container.element.getAmpere()));
+        }else{
+            name.setText("Nothing selected");
+            voltage.setText(null);
+            ampere.setText(null);
         }
     }
 }

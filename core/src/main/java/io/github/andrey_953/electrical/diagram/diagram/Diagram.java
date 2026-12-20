@@ -63,16 +63,30 @@ public class Diagram {
         pointPosition.put(point, position.cpy());
         return point;
     }
-    public Point createPoint(float x, float y){
-        Point point = network.createPoint();
-        pointPosition.put(point, new Vector2(x, y));
-        return point;
-    }
 
     public void remove(ElementContainer elementContainer){
         elements.removeValue(elementContainer, true);
         network.removeElement(elementContainer.element);
     }
+
+    public void remove(Array<ElementContainer> elements){
+        this.elements.removeAll(elements, true);
+
+        network.removeElementAll(() -> new Iterator<>() {
+            private final Iterator<ElementContainer> iterator = elements.iterator();
+
+            @Override
+            public boolean hasNext() {
+                return iterator.hasNext();
+            }
+
+            @Override
+            public Element next() {
+                return iterator.next().element;
+            }
+        });
+    }
+
 
     public Iterable<Point> getPoints() {
         return network.getPoints();
