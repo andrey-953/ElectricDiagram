@@ -19,7 +19,7 @@ public class VoltageSource extends Element {
 
     @Override
     public double getAmpere(double u) {
-        return (u - emf) / resistance;
+        return (u + emf) / resistance;
     }
 
     @Override

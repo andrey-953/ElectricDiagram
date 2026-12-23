@@ -9,7 +9,7 @@ import java.util.List;
 public class BasicPacket implements ElementsPacket {
     private final List<ElementInfo> elements = List.of(
         ElementInfo.info("Resistor", Resistor::new, new Resistor.Drawable()),
-        ElementInfo.info("VoltageSource", VoltageSource::new, new VoltageSource.Drawable()),
+        ElementInfo.info("Voltage", VoltageSource::new, new VoltageSource.Drawable()),
         ElementInfo.info("Diode", Diode::new, new Diode.Drawable())
     );
 
