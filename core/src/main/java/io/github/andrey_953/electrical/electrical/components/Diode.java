@@ -94,6 +94,8 @@ public class Diode extends Element {
             shapes.rectLine(baseX1, baseY1, bodyEnd.x, bodyEnd.y, 3f);
             shapes.rectLine(baseX2, baseY2, bodyEnd.x, bodyEnd.y, 3f);
             shapes.rectLine(baseX1, baseY1, baseX2, baseY2, 3f);
+            shapes.circle(baseX1, baseY1,1.5f, 10);
+            shapes.circle(baseX2, baseY2,1.5f, 10);
 
             float cathodeX1 = bodyEnd.x + perp.x * halfWidth;
             float cathodeY1 = bodyEnd.y + perp.y * halfWidth;
