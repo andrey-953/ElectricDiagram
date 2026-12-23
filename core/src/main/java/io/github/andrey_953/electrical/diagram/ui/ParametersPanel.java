@@ -1,11 +1,17 @@
 package io.github.andrey_953.electrical.diagram.ui;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import io.github.andrey_953.electrical.diagram.diagram.Diagram;
 import io.github.andrey_953.electrical.diagram.diagram.DiagramContext;
 import io.github.andrey_953.electrical.diagram.view.SelectionState;
+import io.github.andrey_953.electrical.electrical.element.Parameter;
+
+import java.util.List;
 
 public class ParametersPanel extends Table {
     private final SelectionState state;
@@ -16,18 +22,15 @@ public class ParametersPanel extends Table {
         super(context.skin);
         this.state = context.selection;
 
-        add("Parameters").center().pad(2).row();
-
-        parameters = new Table(context.skin);
         name    = new Label(null, context.skin);
         voltage = new Label(null, context.skin);
         ampere  = new Label(null, context.skin);
+        parameters = new Table(context.skin);
 
-        parameters.add(name).expandX().center().pad(5).row();
-        parameters.add(voltage).expandX().center().padBottom(6).row();
-        parameters.add(ampere).expandX().center().padBottom(3).row();
-
-        add(new ScrollPane(parameters, context.skin)).grow();
+        add(name).expandX().center().pad(5).row();
+        add(voltage).expandX().center().padBottom(6).row();
+        add(ampere).expandX().center().padBottom(10).row();
+        add(parameters).expandX().center().row();
     }
 
     @Override
@@ -36,18 +39,73 @@ public class ParametersPanel extends Table {
         updateInformation();
     }
 
+    private Diagram.ElementContainer prevElement;
     public void updateInformation(){
         if (state.hasElements()) {
-            Diagram.ElementContainer container = state.getElements().first();
+            Diagram.ElementContainer element = state.getElements().first();
 
-            double u = container.element.getVoltage();
-            name.setText(container.info.getName());
+            double u = element.element.getVoltage();
+            name.setText(element.info.getName());
             voltage.setText(String.format("Voltage: %.4f V", u));
-            ampere.setText(String.format("Ampere: %.4f A", container.element.getAmpere()));
+            ampere.setText(String.format("Ampere: %.4f A", element.element.getAmpere()));
+
+            if (prevElement != element){
+                List<Parameter> parameters = element.element.getParameters();
+                this.parameters.clear();
+                for (Parameter parameter: parameters){
+                    addParameter(parameter);
+                }
+            }
+
+            prevElement = element;
         }else{
             name.setText("Nothing selected");
             voltage.setText(null);
             ampere.setText(null);
+            prevElement = null;
+            parameters.clear();
         }
+    }
+
+    public void addParameter(Parameter parameter){
+        Label label = new Label(parameter.label, getSkin());
+        TextField field = new TextField(
+            String.valueOf(parameter.getter.get()),
+            getSkin()
+        );
+        field.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                String input = field.getText();
+                if (input == null) throw new IllegalArgumentException("null");
+
+                String s = input.trim()
+                    .replace('\u00A0', ' ')
+                    .replaceAll("\\s+", "")
+                    .replace(',', '.');
+
+                s = s.replaceAll("[^0-9+\\-.eE]", "");
+
+                if (s.isEmpty()) {
+                    field.setText(
+                        String.valueOf(parameter.getter.get())
+                    );
+                    return;
+                }
+                try {
+                    parameter.setter.accept(Double.parseDouble(input));
+                    field.setText(input);
+                }catch (RuntimeException e){
+                    Gdx.app.error("ParametersPanel", "Fail parse "+parameter.label+": "+input);
+                    field.setText(
+                        String.valueOf(parameter.getter.get())
+                    );
+                }
+            }
+        });
+
+
+        parameters.add(label).pad(5);
+        parameters.add(field).growX().pad(5).row();
     }
 }
