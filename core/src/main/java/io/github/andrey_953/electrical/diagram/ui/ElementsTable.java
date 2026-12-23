@@ -4,8 +4,7 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 
-import java.util.List;
-
+import com.badlogic.gdx.utils.Array;
 import io.github.andrey_953.electrical.diagram.diagram.DiagramContext;
 import io.github.andrey_953.electrical.diagram.view.PlacementMode;
 import io.github.andrey_953.electrical.diagram.view.SelectionState;
@@ -18,14 +17,14 @@ public class ElementsTable extends Table {
     private final SelectionState selection;
     private final DiagramContext context;
 
-    public ElementsTable(DiagramContext context, List<ElementsPacket> packets) {
+    public ElementsTable(DiagramContext context, Array<ElementsPacket> packets) {
         this.context = context;
         this.skin = context.skin;
         this.selection = context.selection;
         build(packets);
     }
 
-    private void build(List<ElementsPacket> packets) {
+    private void build(Array<ElementsPacket> packets) {
         top();
         for (ElementsPacket packet : packets) addPacket(packet);
     }
@@ -48,10 +47,4 @@ public class ElementsTable extends Table {
             context.modeGroup.add(btn);
         }
     }
-
-//    public void clearSelection() {
-//        for (TextButton btn : context.modeGroup.getButtons()) {
-//            if (btn.isChecked()) btn.setChecked(false);
-//        }
-//    }
 }

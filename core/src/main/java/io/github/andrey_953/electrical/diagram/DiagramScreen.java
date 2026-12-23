@@ -4,9 +4,9 @@ import com.badlogic.gdx.*;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.ButtonGroup;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -29,7 +29,7 @@ import io.github.andrey_953.electrical.diagram.ui.UI;
 public class DiagramScreen implements Screen {
     private final SelectionState selection = new SelectionState();
 
-    private List<ElementsPacket> packets;
+    private Array<ElementsPacket> packets;
     private DiagramContext context;
     private Diagram diagram;
 
@@ -46,7 +46,7 @@ public class DiagramScreen implements Screen {
         diagram = new Diagram();
 
         context = new DiagramContext();
-        packets = new ArrayList<>();
+        packets = new Array<>();
 
         packets.add(defaultPacket());
         addPackets();
