@@ -7,22 +7,12 @@ import com.badlogic.gdx.scenes.scene2d.ui.ButtonGroup;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 
-import java.util.List;
-import java.util.function.Supplier;
-
 import io.github.andrey_953.electrical.*;
 import io.github.andrey_953.electrical.data.Base;
 import io.github.andrey_953.electrical.diagram.diagram.Diagram;
 import io.github.andrey_953.electrical.diagram.diagram.DiagramContext;
 import io.github.andrey_953.electrical.diagram.service.Service;
-import io.github.andrey_953.electrical.electrical.components.CurrentSource;
-import io.github.andrey_953.electrical.electrical.components.Diode;
-import io.github.andrey_953.electrical.electrical.components.Resistor;
-import io.github.andrey_953.electrical.electrical.components.VoltageSource;
 import io.github.andrey_953.electrical.diagram.view.*;
-import io.github.andrey_953.electrical.electrical.element.Element;
-import io.github.andrey_953.electrical.electrical.element.ElementDrawable;
-import io.github.andrey_953.electrical.electrical.element.ElementInfo;
 import io.github.andrey_953.electrical.electrical.element.ElementsPacket;
 import io.github.andrey_953.electrical.diagram.ui.UI;
 
@@ -48,9 +38,7 @@ public class DiagramScreen implements Screen {
         context = new DiagramContext();
         packets = new Array<>();
 
-        packets.add(defaultPacket());
         addPackets();
-
 
         context.modeGroup = new ButtonGroup<>();
         context.modeGroup.setMaxCheckCount(1);
@@ -111,32 +99,9 @@ public class DiagramScreen implements Screen {
     @Override public void resume() { }
     @Override public void hide()   { Gdx.input.setInputProcessor(null); }
 
-    @Override public void dispose() {
+    @Override
+    public void dispose() {
         renderer.dispose();
         stage.dispose();
-    }
-
-    private static ElementsPacket defaultPacket() {
-        return packet("Basics", List.of(
-                info("Resistor",       () -> new Resistor(1000f)),
-                info("Voltage Source", () -> new VoltageSource(5f)),
-                info("Current Source", () -> new CurrentSource(1e-3f)),
-                info("Diode", () -> new Diode(1e-6f, 0.1f))
-            ));
-    }
-
-    private static ElementInfo info(String name, Supplier<Element> factory) {
-        return new ElementInfo() {
-            @Override public String getName() { return name; }
-            @Override public Element create() { return factory.get(); }
-            @Override public ElementDrawable getDrawable() {return null;}
-        };
-    }
-
-    private static ElementsPacket packet(String name, List<ElementInfo> els) {
-        return new ElementsPacket() {
-            @Override public String getName()     { return name; }
-            @Override public List<ElementInfo> getElements() { return els; }
-        };
     }
 }

@@ -8,9 +8,13 @@ public class Parameter {
     public final Supplier<Double> getter;
     public final Consumer<Double> setter;
 
-    public Parameter(String label, Supplier<Double> getter, Consumer<Double> setter) {
+    private Parameter(String label, Supplier<Double> getter, Consumer<Double> setter) {
         this.label = label;
         this.getter = getter;
         this.setter = setter;
+    }
+
+    public static Parameter of(String label, Supplier<Double> getter, Consumer<Double> setter){
+        return new Parameter(label, getter, setter);
     }
 }
