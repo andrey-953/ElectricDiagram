@@ -15,7 +15,7 @@ public class UI extends Table {
     private final TextButton selectBtn, pointBtn;
     private final DiagramContext context;
     private final Array<ElementsPacket> packets;
-    private Cell<?> splitCell;
+    private final DockPanels panels;
 
     public UI(DiagramContext context, Stage stage, Array<ElementsPacket> packets) {
         this.context = context;
@@ -23,8 +23,9 @@ public class UI extends Table {
         this.stage = stage;
         this.packets = packets;
 
-        this.selectBtn = createModeButton("Select", () -> context.mode = PlacementMode.SELECT);
-        this.pointBtn  = createModeButton("Move",  () -> context.mode = PlacementMode.MOVE);
+        panels = new DockPanels(context);
+        selectBtn = createModeButton("Select", () -> context.mode = PlacementMode.SELECT);
+        pointBtn  = createModeButton("Move",  () -> context.mode = PlacementMode.MOVE);
 
         build(context);
     }
@@ -46,10 +47,10 @@ public class UI extends Table {
 
         Table right = new Table(skin);
         right.setBackground("background");
-        splitCell = right.add().colspan(2).grow();
-        right.row();
+        right.add(panels).colspan(2).grow().row();
         right.add(selectBtn).pad(2).growX();
         right.add(pointBtn).pad(2).growX();
+
         buildRightPanel(context);
 
         Widget world = new Widget();
@@ -71,26 +72,6 @@ public class UI extends Table {
     }
 
     public void addDockPanel(String name, Actor actor){
-        Table panel = new Table(skin);
-        panel.add(name).growX().center().row();
-        ScrollPane scroll = new ScrollPane(actor, skin);
-        panel.add(scroll).grow();
-        scroll.setFadeScrollBars(false);
-        scroll.setScrollingDisabled(true, false);
-
-        if (splitCell.getActor() == null){
-            splitCell.setActor(
-                panel
-            );
-        }else{
-            splitCell.setActor(
-                new SplitPane(
-                    panel,
-                    splitCell.getActor(),
-                    true,
-                    skin
-                )
-            );
-        }
+        panels.addPanel(name, actor);
     }
 }
