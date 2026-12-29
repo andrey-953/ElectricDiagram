@@ -2,8 +2,9 @@ package io.github.andrey_953.electrical.data;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Array;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 
 public abstract class Base<T> {
     private final Array<Entry<T>> entries = new Array<>();
@@ -18,6 +19,12 @@ public abstract class Base<T> {
 
     public Entry<T> save(T elem){
         return save(elem, Status.enable);
+    }
+
+    public Entry<T> fail(String mes){
+        Entry<T> entry = save(null, Status.failed);
+        entry.message = mes;
+        return entry;
     }
 
     public Entry<T> save(T elem, Status status){
@@ -42,11 +49,13 @@ public abstract class Base<T> {
         entry.status = status;
     }
 
-    @AllArgsConstructor
+    @RequiredArgsConstructor
     public static class Entry<T>{
         public final T entry;
-        @Getter
+        @Getter @NonNull
         private Status status;
+        @Getter
+        private String message;
     }
     public enum Status{
         disable, enable, failed, unavailable
