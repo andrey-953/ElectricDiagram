@@ -5,23 +5,30 @@ import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 
 import com.badlogic.gdx.utils.Array;
+import io.avaje.spi.ServiceProvider;
 import io.github.andrey_953.electrical.diagram.diagram.DiagramContext;
+import io.github.andrey_953.electrical.diagram.service.Service;
 import io.github.andrey_953.electrical.diagram.view.PlacementMode;
 import io.github.andrey_953.electrical.diagram.view.SelectionState;
 import io.github.andrey_953.electrical.electrical.element.ElementInfo;
 import io.github.andrey_953.electrical.electrical.element.ElementsPacket;
 
-public class ElementsTable extends Table {
+@ServiceProvider(Service.class)
+public class ElementsTable extends Table implements Service {
 
-    private final Skin skin;
-    private final SelectionState selection;
-    private final DiagramContext context;
+    private Skin skin;
+    private SelectionState selection;
+    private DiagramContext context;
 
-    public ElementsTable(DiagramContext context, Array<ElementsPacket> packets) {
+    @Override
+    public void init(DiagramContext context) {
+        context.ui.addDockPanel("Elements", this);
+        clear();
+
         this.context = context;
         this.skin = context.skin;
         this.selection = context.selection;
-        build(packets);
+        build(context.packets);
     }
 
     private void build(Array<ElementsPacket> packets) {

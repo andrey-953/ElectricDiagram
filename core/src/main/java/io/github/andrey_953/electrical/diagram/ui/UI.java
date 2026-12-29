@@ -4,30 +4,26 @@ import com.badlogic.gdx.scenes.scene2d.*;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 
-import com.badlogic.gdx.utils.Array;
 import io.github.andrey_953.electrical.diagram.diagram.DiagramContext;
 import io.github.andrey_953.electrical.diagram.view.PlacementMode;
-import io.github.andrey_953.electrical.electrical.element.ElementsPacket;
 
 public class UI extends Table {
     private final Skin skin;
     private final Stage stage;
     private final TextButton selectBtn, pointBtn;
     private final DiagramContext context;
-    private final Array<ElementsPacket> packets;
     private final DockPanels panels;
 
-    public UI(DiagramContext context, Stage stage, Array<ElementsPacket> packets) {
+    public UI(DiagramContext context, Stage stage) {
         this.context = context;
         this.skin = context.skin;
         this.stage = stage;
-        this.packets = packets;
 
         panels = new DockPanels(context);
         selectBtn = createModeButton("Select", () -> context.mode = PlacementMode.SELECT);
         pointBtn  = createModeButton("Move",  () -> context.mode = PlacementMode.MOVE);
 
-        build(context);
+        build();
     }
 
     private TextButton createModeButton(String label, Runnable action) {
@@ -42,7 +38,7 @@ public class UI extends Table {
         return btn;
     }
 
-    private void build(DiagramContext context) {
+    private void build() {
         setFillParent(true);
 
         Table right = new Table(skin);
@@ -50,8 +46,6 @@ public class UI extends Table {
         right.add(panels).colspan(2).grow().row();
         right.add(selectBtn).pad(2).growX();
         right.add(pointBtn).pad(2).growX();
-
-        buildRightPanel(context);
 
         Widget world = new Widget();
         world.addCaptureListener(new InputListener(){
@@ -64,11 +58,6 @@ public class UI extends Table {
 
         SplitPane pane = new SplitPane(world, right, false, skin);
         add(pane).grow();
-    }
-
-    private void buildRightPanel(DiagramContext context) {
-        addDockPanel("Elements", new ElementsTable(context, packets));
-        addDockPanel("Parameters", new ParametersPanel(context));
     }
 
     public void addDockPanel(String name, Actor actor){

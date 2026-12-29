@@ -19,7 +19,6 @@ import io.github.andrey_953.electrical.diagram.ui.UI;
 public class DiagramScreen implements Screen {
     private final SelectionState selection = new SelectionState();
 
-    private Array<ElementsPacket> packets;
     private DiagramContext context;
     private Diagram diagram;
 
@@ -36,7 +35,7 @@ public class DiagramScreen implements Screen {
         diagram = new Diagram();
 
         context = new DiagramContext();
-        packets = new Array<>();
+        context.packets = new Array<>();
 
         addPackets();
 
@@ -56,8 +55,8 @@ public class DiagramScreen implements Screen {
 
 
         stage = new Stage(new ExtendViewport(750, 500));
-        UI ui = new UI(context, stage, packets);
-        stage.addActor(ui);
+        context.ui = new UI(context, stage);
+        stage.addActor(context.ui);
 
         Gdx.input.setInputProcessor(new InputMultiplexer(stage, context.input));
 
@@ -67,13 +66,14 @@ public class DiagramScreen implements Screen {
     private void addPackets(){
         for (Base.Entry<ElementsPacket> entry: Drop.context.packets.getIterable()){
             if (entry.getStatus() == Base.Status.enable){
-                packets.add(entry.entry);
+                context.packets.add(entry.entry);
             }
         }
     }
     private void initService(){
         for (Base.Entry<Service> entry: Drop.context.services.getIterable()){
             if (entry.getStatus() == Base.Status.enable){
+                Gdx.app.debug("DiagramScreen", "Init service: "+entry.entry.name());
                 entry.entry.init(context);
             }
         }

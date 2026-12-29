@@ -6,20 +6,26 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import io.avaje.spi.ServiceProvider;
 import io.github.andrey_953.electrical.diagram.diagram.Diagram;
 import io.github.andrey_953.electrical.diagram.diagram.DiagramContext;
+import io.github.andrey_953.electrical.diagram.service.Service;
 import io.github.andrey_953.electrical.diagram.view.SelectionState;
 import io.github.andrey_953.electrical.electrical.element.Parameter;
 
 import java.util.List;
 
-public class ParametersPanel extends Table {
-    private final SelectionState state;
-    private final Table parameters;
-    private final Label name, voltage, ampere;
+@ServiceProvider(Service.class)
+public class ParametersPanel extends Table implements Service {
+    private SelectionState state;
+    private Table parameters;
+    private Label name, voltage, ampere;
 
-    public ParametersPanel(DiagramContext context) {
-        super(context.skin);
+    @Override
+    public void init(DiagramContext context) {
+        context.ui.addDockPanel("Parameters", this);
+
+        setSkin(context.skin);
         this.state = context.selection;
 
         name    = new Label(null, context.skin);
@@ -38,8 +44,8 @@ public class ParametersPanel extends Table {
         super.act(delta);
         updateInformation();
     }
-
     private Diagram.ElementContainer prevElement;
+
     public void updateInformation(){
         if (state.hasElements()) {
             Diagram.ElementContainer element = state.getElements().first();
