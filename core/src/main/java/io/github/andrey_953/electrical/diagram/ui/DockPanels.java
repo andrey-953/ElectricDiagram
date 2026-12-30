@@ -27,11 +27,8 @@ public class DockPanels extends WidgetGroup {
     private final DiagramContext context;
     private float handleSize = DEFAULT_HANDLE_SIZE;
 
-    private final Drawable background;
-
     public DockPanels(DiagramContext context) {
         this.context = context;
-        background = context.skin.getDrawable("background");
         setTransform(false);
     }
 
@@ -67,14 +64,8 @@ public class DockPanels extends WidgetGroup {
         }
     }
 
-    @Override
-    protected void childrenChanged() {
-        invalidate();
-    }
-
     public void addPanel(String name, Actor actor) {
         Table table = new Table(context.skin);
-        table.setBackground(background);
 
         Table titleBar = new Table(context.skin);
         titleBar.setTouchable(Touchable.enabled);
@@ -84,6 +75,7 @@ public class DockPanels extends WidgetGroup {
         table.add(titleBar).growX().row();
 
         ScrollPane main = new ScrollPane(actor, context.skin);
+        main.setScrollingDisabled(true, false);
         table.add(main).grow().center();
 
         int panelIndex = panels.size;
@@ -91,7 +83,6 @@ public class DockPanels extends WidgetGroup {
         addActor(table);
 
         if (panels.size > 1) {
-            // Перемасштабируем существующие разделители, чтобы новая панель получила 1/N.
             int newCount = panels.size;
             float scale = (newCount - 1) / (float) newCount;
             for (int i = 0; i < handlePositions.size; i++) {
@@ -105,20 +96,6 @@ public class DockPanels extends WidgetGroup {
         }
 
         attachTitleDrag(titleBar, panelIndex);
-    }
-
-    @Override
-    public void draw(Batch batch, float parentAlpha) {
-        if (background != null){
-            background.draw(
-                batch,
-                getX(),
-                getY(),
-                getWidth(),
-                getHeight()
-            );
-        }
-        super.draw(batch, parentAlpha);
     }
 
     private float getPanelMinHeight(int panelIndex) {

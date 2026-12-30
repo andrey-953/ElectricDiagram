@@ -14,10 +14,10 @@ public class UI extends Table {
     private final DiagramContext context;
     private final DockPanels panels;
 
-    public UI(DiagramContext context, Stage stage) {
+    public UI(DiagramContext context) {
         this.context = context;
         this.skin = context.skin;
-        this.stage = stage;
+        this.stage = context.stage;
 
         panels = new DockPanels(context);
         selectBtn = createModeButton("Select", () -> context.mode = PlacementMode.SELECT);

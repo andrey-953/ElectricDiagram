@@ -2,6 +2,7 @@ package io.github.andrey_953.electrical.diagram.diagram;
 
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.ButtonGroup;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
@@ -15,6 +16,7 @@ import io.github.andrey_953.electrical.electrical.element.ElementsPacket;
 
 public class DiagramContext {
     public UI ui;
+    public Stage stage;
     public Skin skin;
     public CircuitRenderer renderer;
     public SelectionState selection;

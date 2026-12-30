@@ -23,7 +23,6 @@ public class DiagramScreen implements Screen {
     private Diagram diagram;
 
     private OrthographicCamera camera;
-    private Stage stage;
     private CircuitRenderer renderer;
 
     @Override
@@ -54,11 +53,11 @@ public class DiagramScreen implements Screen {
         context.renderer  = renderer;
 
 
-        stage = new Stage(new ExtendViewport(750, 500));
-        context.ui = new UI(context, stage);
-        stage.addActor(context.ui);
+        context.stage = new Stage(new ExtendViewport(750, 500));
+        context.ui = new UI(context);
+        context.stage.addActor(context.ui);
 
-        Gdx.input.setInputProcessor(new InputMultiplexer(stage, context.input));
+        Gdx.input.setInputProcessor(new InputMultiplexer(context.stage, context.input));
 
         initService();
     }
@@ -83,8 +82,8 @@ public class DiagramScreen implements Screen {
     public void render(float delta) {
         diagram.update();
         renderer.draw();
-        stage.act(delta);
-        stage.draw();
+        context.stage.act(delta);
+        context.stage.draw();
     }
 
     @Override
@@ -92,7 +91,7 @@ public class DiagramScreen implements Screen {
         camera.viewportHeight  = (float) height /width*camera.viewportWidth;
         camera.update();
 
-        stage.getViewport().update(width, height, true);
+        context.stage.getViewport().update(width, height, true);
     }
 
     @Override public void pause()  { }
@@ -102,6 +101,6 @@ public class DiagramScreen implements Screen {
     @Override
     public void dispose() {
         renderer.dispose();
-        stage.dispose();
+        context.stage.dispose();
     }
 }
